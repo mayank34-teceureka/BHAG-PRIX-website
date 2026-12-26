@@ -172,6 +172,24 @@ export default function App() {
     };
   }, [profile.reducedMotion]);
 
+  // Attempt background anthem autoplay; cleanly start on first user gesture if blocked
+  useEffect(() => {
+    soundEngine.tryAutoStart();
+    const unlock = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('.bhag-sound-toggle')) return;
+      soundEngine.tryAutoStart();
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('keydown', unlock, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
+
   // Pause Lenis scroll while claim drawer or intro curtain is open
   useEffect(() => {
     if (claimOpen || !introDone) {

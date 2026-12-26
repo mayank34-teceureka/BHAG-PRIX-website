@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { soundEngine } from '../../lib/soundEngine';
 
@@ -19,7 +19,7 @@ const COMPONENT_CSS = `
   padding: 5px 10px;
   border: 1px solid #3A3533;
   border-radius: 0;
-  background: rgba(5, 5, 5, 0.78);
+  background: rgba(5, 5, 5, 0.82);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-mono);
@@ -74,20 +74,24 @@ function injectStyles() {
 export const SoundToggle: React.FC<SoundToggleProps> = ({ className = '', style }) => {
   injectStyles();
 
-  // Strictly OFF by default per spec
   const [enabled, setEnabled] = useState<boolean>(() => soundEngine.enabled);
 
-  const handleToggle = useCallback(() => {
-    const next = !enabled;
-    soundEngine.setEnabled(next);
-    setEnabled(next);
-  }, [enabled]);
+  useEffect(() => {
+    setEnabled(soundEngine.enabled);
+    return soundEngine.subscribe(setEnabled);
+  }, []);
+
+  const handleToggle = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    const next = !soundEngine.enabled;
+    soundEngine.setEnabled(next, true);
+  }, []);
 
   return (
     <button
       type="button"
       aria-pressed={enabled}
-      aria-label={enabled ? 'Disable race audio' : 'Enable race audio'}
+      aria-label={enabled ? 'Mute music and sound effects' : 'Play BHAG PRIX music and sound effects'}
       className={`coral-chip bhag-sound-toggle ${className}`.trim()}
       style={style}
       onClick={handleToggle}
@@ -97,7 +101,7 @@ export const SoundToggle: React.FC<SoundToggleProps> = ({ className = '', style 
       ) : (
         <VolumeX size={14} strokeWidth={1.5} aria-hidden="true" />
       )}
-      <span>{enabled ? 'SFX ON' : 'SFX OFF'}</span>
+      <span>{enabled ? 'SOUND ON' : 'SOUND OFF'}</span>
     </button>
   );
 };
