@@ -2,7 +2,8 @@
  * BHAG PRIX Audio Engine:
  * - Looping background anthem (/assets/audio/bhag-prix-anthem.mp3) with smooth fade-in
  * - Optional Web Audio UI clicks, chapter ticks, lights-out beeps & lock impact
- * - Starts OFF by default — only plays when the user explicitly toggles sound on.
+ * - Handles browser autoplay policies cleanly: attempts autoplay on load,
+ *   falls back to starting on the first user gesture unless manually muted.
  */
 const ANTHEM_URL = '/assets/audio/bhag-prix-anthem.mp3';
 const TARGET_VOLUME = 0.48;
@@ -14,8 +15,13 @@ class SoundEngine {
   private audio: HTMLAudioElement | null = null;
   private fadeTimer: number | null = null;
   private listeners = new Set<Listener>();
-  private userMuted = true;
+  private userMuted = false;
+  private starting = false;
   public enabled = false;
+
+  public isUserMuted(): boolean {
+    return this.userMuted;
+  }
 
   public subscribe(fn: Listener): () => void {
     this.listeners.add(fn);
@@ -31,7 +37,7 @@ class SoundEngine {
     if (!this.audio) {
       const el = new Audio(ANTHEM_URL);
       el.loop = true;
-      el.preload = 'none';
+      el.preload = 'auto';
       el.volume = 0;
       el.setAttribute('playsinline', '');
       this.audio = el;
@@ -74,14 +80,17 @@ class SoundEngine {
     }
   }
 
-  /** Attempt to start the anthem softly; silently defers if browser blocks autoplay. */
+  /** Attempt to start the anthem immediately; silently defers if browser blocks autoplay. */
   public tryAutoStart() {
-    if (this.userMuted || this.enabled) return;
+    if (this.userMuted || this.enabled || this.starting) return;
     const el = this.ensureAudio();
     if (!el) return;
+    this.starting = true;
+    el.muted = false;
     el.volume = 0;
     el.play()
       .then(() => {
+        this.starting = false;
         if (this.userMuted) {
           el.pause();
           return;
@@ -92,7 +101,8 @@ class SoundEngine {
         this.notify();
       })
       .catch(() => {
-        // Blocked until user gesture — handled cleanly by first-tap listener
+        this.starting = false;
+        // Blocked by browser autoplay policy until the first real user gesture
       });
   }
 

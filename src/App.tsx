@@ -173,7 +173,42 @@ export default function App() {
     };
   }, [profile.reducedMotion]);
 
-  // Music stays OFF by default — only starts when the user explicitly clicks SoundToggle.
+  // Play background anthem automatically on load whenever the browser allows autoplay;
+  // otherwise keep listeners armed until the first real user gesture unlocks audio.
+  useEffect(() => {
+    soundEngine.tryAutoStart();
+
+    const unlock = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('.bhag-sound-toggle')) return;
+      if (soundEngine.enabled || soundEngine.isUserMuted()) {
+        cleanup();
+        return;
+      }
+      soundEngine.tryAutoStart();
+    };
+
+    const unsub = soundEngine.subscribe((enabled) => {
+      if (enabled) cleanup();
+    });
+
+    const cleanup = () => {
+      window.removeEventListener('pointerdown', unlock, true);
+      window.removeEventListener('touchend', unlock, true);
+      window.removeEventListener('click', unlock, true);
+      window.removeEventListener('keydown', unlock, true);
+    };
+
+    window.addEventListener('pointerdown', unlock, { capture: true, passive: true });
+    window.addEventListener('touchend', unlock, { capture: true, passive: true });
+    window.addEventListener('click', unlock, { capture: true, passive: true });
+    window.addEventListener('keydown', unlock, { capture: true, passive: true });
+
+    return () => {
+      cleanup();
+      unsub();
+    };
+  }, []);
 
   // Pause Lenis scroll while claim drawer or intro curtain is open
   useEffect(() => {

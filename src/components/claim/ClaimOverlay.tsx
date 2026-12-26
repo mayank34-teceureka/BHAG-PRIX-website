@@ -29,12 +29,16 @@ const OVERLAY_STYLES = `
   display: flex;
   justify-content: flex-end;
   align-items: stretch;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 .bp-overlay-sheet {
   position: relative;
   width: 100%;
   max-width: 880px;
   height: 100%;
+  max-height: 100dvh;
+  min-height: 0;
   background: #050505;
   border-left: 1px solid #E4573D;
   display: flex;
@@ -71,8 +75,13 @@ const OVERLAY_STYLES = `
   color: #E4573D;
 }
 .bp-overlay-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   padding: 20px;
   display: grid;
   grid-template-columns: 320px 1fr;
@@ -172,12 +181,25 @@ const OVERLAY_STYLES = `
     to { transform: translateY(0); opacity: 1; }
   }
   .bp-overlay-body {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 14px 16px 28px;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
   .bp-overlay-card-col {
     position: relative;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  .bp-overlay-form-col {
+    flex-shrink: 0;
+    width: 100%;
   }
   .bp-overlay-footer {
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
@@ -426,12 +448,20 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Grid Slot ${posLabel} Claim Panel`}
+      data-lenis-prevent
+      data-lenis-prevent-wheel
+      data-lenis-prevent-touch
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <style>{OVERLAY_STYLES}</style>
-      <div className="bp-overlay-sheet">
+      <div
+        className="bp-overlay-sheet"
+        data-lenis-prevent
+        data-lenis-prevent-wheel
+        data-lenis-prevent-touch
+      >
         {/* Header */}
         <div className="bp-overlay-header">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -454,7 +484,12 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
         </div>
 
         {/* Scrollable Body */}
-        <div className="bp-overlay-body">
+        <div
+          className="bp-overlay-body"
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          data-lenis-prevent-touch
+        >
           {/* Live 3D Card Preview */}
           <div className="bp-overlay-card-col">
             <DriverCard3D
@@ -675,6 +710,18 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
                     </div>
                   )}
                 </div>
+
+                {/* Inline submit button directly under form inputs so it's impossible to miss on PC & mobile */}
+                <div style={{ paddingTop: 4 }}>
+                  <TacticalButton
+                    type="submit"
+                    variant="filled"
+                    size="lg"
+                    fullWidth
+                  >
+                    {isChallengeMode ? `GENERATE ${posLabel} CHALLENGE CARD` : 'GENERATE & LOCK CARD'}
+                  </TacticalButton>
+                </div>
               </form>
             )}
 
@@ -766,7 +813,7 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
               size="lg"
               onClick={() => handleSubmit()}
             >
-              {isChallengeMode ? `LOCK ${posLabel} CHALLENGE` : 'LOCK MY POSITION'}
+              {isChallengeMode ? `GENERATE ${posLabel} CHALLENGE CARD` : 'GENERATE & LOCK CARD'}
             </TacticalButton>
           </div>
         )}

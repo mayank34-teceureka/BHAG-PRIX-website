@@ -917,17 +917,25 @@ export function MasterCanvas({ scrollProgressRef, onWebGLFail }: MasterCanvasPro
         carOrbitLocal = clamp01((vh - rect.top) / (vh + rect.height));
       }
 
-      // Check when #arena is visible so pointer-flow highlight & stadium opacity stay crisp
+      // Measure scroll span across Hero -> Arena so stadium smoothly tilts between TOP view and SIDE view ONLY on scroll
+      const heroEl = document.getElementById('hero');
       const arenaEl = document.getElementById('arena');
       let arenaInView = false;
+      let topToSideT = clamp01(p / 0.24);
       if (arenaEl) {
         const aRect = arenaEl.getBoundingClientRect();
         const vh = window.innerHeight || 1;
         arenaInView = aRect.top < vh && aRect.bottom > -vh * 0.35;
+        if (heroEl) {
+          const hRect = heroEl.getBoundingClientRect();
+          const startY = 0;
+          const endY = Math.max(vh, (aRect.bottom - hRect.top) - vh * 0.55);
+          topToSideT = clamp01(-hRect.top / endY - startY);
+        }
       }
 
       // Compute layer visibility envelopes
-      const stadiumHeroOpacity = 1.0 - smoothstep(0.08, 0.22, p) * 0.28;
+      const stadiumHeroOpacity = 1.0 - smoothstep(0.08, 0.22, p) * 0.22;
       const stadiumArenaBoost = arenaInView ? 0.45 : smoothstep(0.20, 0.28, p) * 0.55;
       const stadiumCarClear = 1.0 - smoothstep(0.08, 0.65, carInView);
       const stadiumGridClear = 1.0 - smoothstep(0.32, 0.46, p);
@@ -955,41 +963,44 @@ export function MasterCanvas({ scrollProgressRef, onWebGLFail }: MasterCanvasPro
       stadium.uniforms.uFlow.value += (targetFlow - stadium.uniforms.uFlow.value) * Math.min(1, dt * 6);
       stadium.uniforms.uFlowSpeed.value = pointerSpeed;
 
-      // Scroll-driven camera choreography — stadium ALWAYS stays in high top-down aerial view
-      const orbitDrift = elapsed * 0.032;
-      const topAng = 0.56 + clamp01(p) * 0.42 + orbitDrift;
-      const topR = 46;
-      const topY = 128;
+      // Scroll-ONLY camera choreography (ZERO idle time drift!)
+      // Stadium moves strictly between TOP view (Hero) and elevated SIDE view (Arena) ONLY when scrolling.
+      const st = smoothstep(0.0, 1.0, topToSideT);
+      const stadiumAng = lerp(0.56, 1.02, st);
+      const stadiumR = lerp(46, 132, st);
+      const stadiumY = lerp(128, 30, st);
+      const stadiumTargetY = lerp(0, 8, st);
+
       if (carInView > 0.15 && carReady) {
-        // DRAMATIC LOW-ANGLE F1 SAFETY CAR ORBIT (locks cleanly to #safety-car-stage)
-        const carAng = lerp(-0.95, 2.25, carOrbitLocal) + elapsed * 0.18;
+        // Scroll-driven F1 Safety Car orbit (no idle drift)
+        const carAng = lerp(-0.95, 2.25, carOrbitLocal);
         const carR = lerp(13.2, 11.2, Math.sin(carOrbitLocal * Math.PI));
         const carY = lerp(2.15, 3.85, Math.sin(carOrbitLocal * Math.PI * 0.85));
         camPos.set(Math.cos(carAng) * carR, carY, Math.sin(carAng) * carR);
         camTarget.set(0, 1.0, 0);
       } else if (arenaInView || p < 0.22) {
-        // HERO / MANIFESTO / ARENA: steady high top-down aerial view of the full JLN Stadium oval
-        camPos.set(Math.cos(topAng) * topR, topY, Math.sin(topAng) * topR * 0.92);
-        camTarget.set(0, 0, 0);
+        // HERO / MANIFESTO / ARENA: smooth TOP <-> SIDE exterior stadium view driven strictly by scroll
+        camPos.set(Math.cos(stadiumAng) * stadiumR, stadiumY, Math.sin(stadiumAng) * stadiumR * 0.92);
+        camTarget.set(0, stadiumTargetY, 0);
       } else if (p < 0.52) {
-        // FORMAT / SAFETY CAR: blend cleanly from top-down aerial into F1 car orbit
+        // FORMAT / SAFETY CAR: blend smoothly from exterior stadium side view into F1 car orbit
         const t = smoothstep(0.32, 0.52, p);
         const blendIn = smoothstep(0.32, 0.37, p);
-        const carAng = lerp(-0.82, 2.55, t) + elapsed * 0.14;
+        const carAng = lerp(-0.82, 2.55, t);
         const carR = lerp(13.6, 11.4, Math.sin(t * Math.PI));
         const carY = lerp(2.2, 3.6, Math.sin(t * Math.PI * 0.85));
         tmpPos.set(Math.cos(carAng) * carR, carY, Math.sin(carAng) * carR);
         tmpTarget.set(0, 1.05, 0);
 
-        tmpExit.set(Math.cos(topAng) * topR, topY, Math.sin(topAng) * topR * 0.92);
+        tmpExit.set(Math.cos(stadiumAng) * stadiumR, stadiumY, Math.sin(stadiumAng) * stadiumR * 0.92);
         camPos.lerpVectors(tmpExit, tmpPos, blendIn);
-        tmpExit.set(0, 0, 0);
+        tmpExit.set(0, stadiumTargetY, 0);
         camTarget.lerpVectors(tmpExit, tmpTarget, blendIn);
       } else if (p < 0.70) {
-        // 0.52–0.70 GRID: centered perspective corridor behind DOM P100->P1 grid
+        // 0.52–0.70 GRID: centered perspective corridor behind DOM P100->P1 grid (scroll-only)
         const t = smoothstep(0.52, 0.70, p);
         const blendIn = smoothstep(0.52, 0.56, p);
-        tmpPos.set(0, 0.8 + Math.sin(elapsed * 0.3) * 0.15, 18 - t * 6);
+        tmpPos.set(0, 0.8, 18 - t * 6);
         tmpTarget.set(0, -1.2, -90);
 
         tmpExit.set(Math.cos(2.38) * 15.2, 2.05, Math.sin(2.38) * 15.2);
@@ -1001,10 +1012,13 @@ export function MasterCanvas({ scrollProgressRef, onWebGLFail }: MasterCanvasPro
         camPos.set(0, 0, 20);
         camTarget.set(0, 0, -60);
       } else {
-        // 0.88–1.00 LIGHTS OUT: steady top-down aerial stadium + coral pixel burst
-        const ang = 2.65 + smoothstep(0.88, 1.0, p) * 0.42 + orbitDrift * 0.75;
-        camPos.set(Math.cos(ang) * topR, topY, Math.sin(ang) * topR * 0.92);
-        camTarget.set(0, 0, 0);
+        // 0.88–1.00 LIGHTS OUT: scroll-only exterior side/top-side stadium view + coral pixel burst
+        const ft = smoothstep(0.88, 1.0, p);
+        const ang = lerp(2.55, 2.95, ft);
+        const r = lerp(124, 96, ft);
+        const y = lerp(34, 68, ft);
+        camPos.set(Math.cos(ang) * r, y, Math.sin(ang) * r * 0.92);
+        camTarget.set(0, lerp(8, 2, ft), 0);
       }
 
       camera.position.copy(camPos);

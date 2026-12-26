@@ -27,9 +27,10 @@ const CARD_STYLES = `
   margin: 0 auto;
   user-select: none;
   -webkit-user-select: none;
+  touch-action: pan-y;
 }
 .bp-card3d-stage--compact {
-  max-width: 248px;
+  max-width: 212px;
 }
 .bp-card3d-tilt {
   position: relative;
@@ -39,6 +40,7 @@ const CARD_STYLES = `
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
   cursor: pointer;
+  touch-action: pan-y;
 }
 .bp-card3d-tilt[data-tilting="true"] {
   transition: transform 70ms linear;
