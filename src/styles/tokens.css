@@ -1,0 +1,233 @@
+/* ==========================================================================
+   BHAG PRIX — LOCKED DESIGN SYSTEM TOKENS
+   Source of truth: BHAG PRIX Website Format PDF (20 pages) + Master Prompt
+   Pure black. One muted coral red. Crosshatch x pixels. Almost no glow.
+   ========================================================================== */
+
+:root {
+  /* Core Palette — LOCKED */
+  --bg: #050505;
+  --bg-elevated: #0b0b0b;
+  --surface: #0e0a09;
+  --coral: #E4573D;
+  --coral-bright: #F07159;
+  --coral-dim: #7A2216;
+  --coral-faint: #3E100B;
+  --coral-alpha-12: rgba(228, 87, 61, 0.12);
+  --coral-alpha-25: rgba(228, 87, 61, 0.25);
+  --white: #E8E4E2;
+  --muted: #9A9590;
+  --border: #2A2625;
+  --border-strong: #3A3533;
+
+  /* Typography */
+  --font-display: 'Michroma', 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* HUD & Safe Areas */
+  --hud-inset: 20px;
+  --hud-top-safe: 88px;
+  --hud-bot-safe: 64px;
+  --margin-x: 4vw;
+
+  /* Strict Geometry */
+  --radius: 0px;
+  --ease-hard: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-Layers */
+  --z-canvas: 0;
+  --z-texture: 2;
+  --z-content: 10;
+  --z-sticky: 30;
+  --z-hud: 50;
+  --z-overlay: 80;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --hud-inset: 16px;
+    --hud-top-safe: 76px;
+    --hud-bot-safe: 84px;
+    --margin-x: 16px;
+  }
+}
+
+/* Reset — hard sharp edges everywhere */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+}
+
+html {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: var(--coral-dim) var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  min-height: 100svh;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--coral);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 1px solid var(--coral);
+  outline-offset: 2px;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+/* Tabular mono numbers for exact P1-P100 alignment */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+}
+
+/* Subtle halftone dot & crosshatch x pixel texture overlay (pure CSS, almost no glow) */
+.crosshatch-layer {
+  background-image:
+    radial-gradient(rgba(228, 87, 61, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.crosshatch-dense {
+  background-image:
+    linear-gradient(45deg, rgba(228, 87, 61, 0.11) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(228, 87, 61, 0.11) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Shockwave tap ring animation */
+@keyframes bhag-shockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Open slot single subtle pulse (not continuous spam) */
+@keyframes bhag-pulse-once {
+  0% { border-color: var(--border-strong); }
+  50% { border-color: var(--coral); }
+  100% { border-color: var(--border-strong); }
+}
+
+@keyframes bhag-blink-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Layout helpers */
+.chapter {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  min-height: 100vh;
+  padding: calc(var(--hud-top-safe) + env(safe-area-inset-top)) var(--margin-x) calc(var(--hud-bot-safe) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chapter-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.hairline-top {
+  border-top: 1px solid var(--border);
+}
+
+.coral-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--coral-dim);
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <rect width="1920" height="1080" fill="#000000"/>
+  <defs>
+    <pattern id="gridDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect x="7" y="7" width="1.5" height="1.5" fill="#2a0c08"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#gridDots)"/>
+  <!-- Tilted floating 1 km stadium track loop (5 lanes) -->
+  <g transform="translate(960, 560) rotate(-6)">
+    <rect x="-560" y="-215" width="1120" height="430" rx="215" fill="none" stroke="#3e100b" stroke-width="1.5"/>
+    <rect x="-540" y="-195" width="1080" height="390" rx="195" fill="none" stroke="#7a2216" stroke-width="1.5"/>
+    <rect x="-520" y="-175" width="1040" height="350" rx="175" fill="none" stroke="#e8563c" stroke-width="2.5"/>
+    <rect x="-500" y="-155" width="1000" height="310" rx="155" fill="none" stroke="#e8563c" stroke-width="1.5" stroke-dasharray="10 8"/>
+    <rect x="-480" y="-135" width="960" height="270" rx="135" fill="none" stroke="#7a2216" stroke-width="1.5"/>
+    <!-- P100 cutoff line -->
+    <line x1="250" y1="-255" x2="250" y2="-100" stroke="#e8563c" stroke-width="3"/>
+    <rect x="242" y="-263" width="16" height="16" fill="#e8563c"/>
+    <text x="280" y="-238" fill="#e8563c" font-family="monospace" font-size="22" letter-spacing="4">P100 CUTOFF</text>
+    <!-- Start / Finish tick -->
+    <line x1="-220" y1="110" x2="-220" y2="255" stroke="#f2ede7" stroke-width="3"/>
+    <text x="-220" y="292" text-anchor="middle" fill="#f2ede7" font-family="monospace" font-size="20" letter-spacing="4">START / FINISH</text>
+  </g>
+  <!-- Center telemetry readout -->
+  <text x="960" y="545" text-anchor="middle" fill="#f2ede7" font-family="sans-serif" font-weight="800" font-size="96" letter-spacing="14">5 × 1 KM</text>
+  <text x="960" y="600" text-anchor="middle" fill="#e8563c" font-family="monospace" font-size="22" letter-spacing="6">TOP 100 M / 100 W  →  1 MILE FINAL</text>
+</svg>
