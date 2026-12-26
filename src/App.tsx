@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 
 import { MasterCanvas } from './components/canvas/MasterCanvas';
 import { FixedHUD } from './components/hud/FixedHUD';
+import { StickyClaimCTA } from './components/hud/StickyClaimCTA';
 import { CrosshatchOverlay } from './components/ui/CrosshatchOverlay';
 import { MarqueeStrip } from './components/ui/MarqueeStrip';
 import { IntroLoader } from './components/ui/IntroLoader';
@@ -172,23 +173,7 @@ export default function App() {
     };
   }, [profile.reducedMotion]);
 
-  // Attempt background anthem autoplay; cleanly start on first user gesture if blocked
-  useEffect(() => {
-    soundEngine.tryAutoStart();
-    const unlock = (e: Event) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest?.('.bhag-sound-toggle')) return;
-      soundEngine.tryAutoStart();
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-    };
-    window.addEventListener('pointerdown', unlock, { passive: true });
-    window.addEventListener('keydown', unlock, { passive: true });
-    return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-    };
-  }, []);
+  // Music stays OFF by default — only starts when the user explicitly clicks SoundToggle.
 
   // Pause Lenis scroll while claim drawer or intro curtain is open
   useEffect(() => {
@@ -259,6 +244,12 @@ export default function App() {
     return Object.values(claims[gender]).find((c) => c.isUser);
   }, [claims, gender]);
 
+  const showStickyClaim =
+    introDone &&
+    !claimOpen &&
+    !activeChapterLabel.startsWith('00') &&
+    !activeChapterLabel.startsWith('04');
+
   return (
     <div style={{ position: 'relative', minHeight: '100vh', background: 'var(--bg)' }}>
       {/* F1 Lights-Out Logo & Title Intro Animation */}
@@ -327,6 +318,12 @@ export default function App() {
           onClaimPosition={() => scrollToId('grid')}
         />
       </main>
+
+      {/* Sticky primary action outside Hero and Grid */}
+      <StickyClaimCTA
+        visible={showStickyClaim}
+        onClick={() => scrollToId('grid')}
+      />
 
       {/* Tap-to-Lock Claim Overlay + 3D Tilt/Flip Driver Card */}
       <ClaimOverlay

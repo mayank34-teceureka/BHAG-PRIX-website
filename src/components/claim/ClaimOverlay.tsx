@@ -100,9 +100,9 @@ const OVERLAY_STYLES = `
   padding: 0 12px;
   border: 1px solid #3A3533;
   background: #0b0b0b;
-  color: #9A9590;
+  color: #C4BEB8;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
@@ -227,6 +227,7 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
   const [cardFlipped, setCardFlipped] = useState(false);
   const [shockwaveKey, setShockwaveKey] = useState(0);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadStatus, setDownloadStatus] = useState<'idle' | 'saved' | 'error'>('idle');
   const [lockedClaim, setLockedClaim] = useState<GridClaim | null>(null);
 
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -242,12 +243,21 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
     [activePos, claims]
   );
 
-  // Reset state whenever opened with a new position
+  // Reset state whenever opened with a new position (avoid overwriting step/flip when claims updates after submit)
+  const lastOpenedKeyRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!isOpen || position === null) return;
+    if (!isOpen || position === null) {
+      lastOpenedKeyRef.current = null;
+      return;
+    }
+    const openKey = `${gender}-${position}`;
+    if (lastOpenedKeyRef.current === openKey) return;
+    lastOpenedKeyRef.current = openKey;
+
     setActivePos(position);
     const holder = claims[position];
     setErrors({});
+    setDownloadStatus('idle');
     setCardFlipped(false);
     setLockedClaim(null);
     setIsChallengeMode(false);
@@ -262,13 +272,14 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
       setPhotoUrl(holder.photoUrl);
       setLockedClaim(holder);
       setStep('locked');
-      setCardFlipped(true);
+      // Show stamped front face first; user can tap to flip for QR back
+      setCardFlipped(false);
     } else {
       setStep('form');
       setChallengedHandle('');
     }
     requestAnimationFrame(() => closeBtnRef.current?.focus());
-  }, [isOpen, position, claims]);
+  }, [isOpen, position, gender, claims]);
 
   // ESC key + body scroll lock
   useEffect(() => {
@@ -356,12 +367,14 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
     };
 
     setErrors({});
+    setDownloadStatus('idle');
     setLockedClaim(claim);
     setShockwaveKey((k) => k + 1);
     soundEngine.playLockImpact();
     onConfirmClaim(claim);
     setStep('locked');
-    setCardFlipped(true);
+    // Keep front face visible so the LOCKED stamp slam plays right in front of the user
+    setCardFlipped(false);
   };
 
   const handleDownload = async () => {
@@ -375,6 +388,7 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
       photoUrl,
     };
     setIsDownloading(true);
+    setDownloadStatus('idle');
     soundEngine.playTick(720, 0.05);
     try {
       await downloadDriverCardPng({
@@ -387,6 +401,9 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
         photoUrl: target.photoUrl,
         shareUrl: `${window.location.origin}${window.location.pathname}#grid`,
       });
+      setDownloadStatus('saved');
+    } catch {
+      setDownloadStatus('error');
     } finally {
       setIsDownloading(false);
     }
@@ -418,7 +435,7 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
         {/* Header */}
         <div className="bp-overlay-header">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <span className="mono" style={{ fontSize: 10, color: '#9A9590' }}>
+            <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
               {gender === 'men' ? "MEN'S GRID" : "WOMEN'S GRID"} / {step === 'locked' ? 'CONFIRMED' : isChallengeMode ? 'RIVALRY CHALLENGE' : step === 'taken' ? 'SLOT OCCUPIED' : 'CLAIM SLOT'}
             </span>
             <span className="display" style={{ fontSize: 22, color: '#E8E4E2' }}>
@@ -460,7 +477,7 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
             {step === 'taken' && existingHolder && (
               <div className="bp-taken-box">
                 <div>
-                  <div className="mono" style={{ fontSize: 10, color: '#E4573D' }}>
+                  <div className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                     CURRENTLY HELD BY
                   </div>
                   <div className="display" style={{ fontSize: 24, color: '#E8E4E2', marginTop: 6 }}>
@@ -482,20 +499,20 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
                   }}
                 >
                   <div>
-                    <div className="mono" style={{ fontSize: 9, color: '#9A9590' }}>CLUB</div>
-                    <div className="mono" style={{ fontSize: 11, color: '#E8E4E2', marginTop: 4 }}>
+                    <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>CLUB</div>
+                    <div className="mono" style={{ fontSize: 12, color: '#E8E4E2', marginTop: 4 }}>
                       {existingHolder.club}
                     </div>
                   </div>
                   <div>
-                    <div className="mono" style={{ fontSize: 9, color: '#9A9590' }}>AVG 5K</div>
+                    <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>AVG 5K</div>
                     <div className="mono" style={{ fontSize: 16, color: '#E4573D', marginTop: 2 }}>
                       {existingHolder.fiveKTime}
                     </div>
                   </div>
                 </div>
 
-                <p style={{ fontSize: 14, color: '#9A9590', lineHeight: 1.55 }}>
+                <p style={{ fontSize: 16, color: '#C4BEB8', lineHeight: 1.55 }}>
                   This slot is already locked. Challenge {existingHolder.handle} on the track or jump directly to the nearest open slot on the grid.
                 </p>
 
@@ -535,7 +552,7 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
                       padding: '10px 12px',
                     }}
                   >
-                    <span className="mono" style={{ fontSize: 10, color: '#E4573D' }}>
+                    <span className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                       RIVALRY CLAIM · CHALLENGING {challengedHandle.toUpperCase()} FOR {posLabel}
                     </span>
                   </div>
@@ -612,11 +629,11 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
                 />
 
                 <div>
-                  <div className="mono" style={{ fontSize: 10, color: '#9A9590', marginBottom: 8 }}>
+                  <div className="mono" style={{ fontSize: 12, color: '#C4BEB8', marginBottom: 8 }}>
                     RUNNER PHOTO (OPTIONAL · CLIENT-SIDE ONLY)
                   </div>
                   <div className="bp-overlay-upload">
-                    <span className="mono" style={{ fontSize: 10, color: photoUrl ? '#E4573D' : '#9A9590' }}>
+                    <span className="mono" style={{ fontSize: 12, color: photoUrl ? '#E4573D' : '#C4BEB8' }}>
                       {photoUrl ? 'PHOTO LOADED' : 'NO FILE — USES SILHOUETTE'}
                     </span>
                     <div style={{ display: 'flex', gap: 8 }}>
@@ -653,7 +670,7 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
                     />
                   </div>
                   {errors.photo && (
-                    <div className="mono" style={{ fontSize: 10, color: '#E4573D', marginTop: 6 }}>
+                    <div className="mono" style={{ fontSize: 12, color: '#E4573D', marginTop: 6 }}>
                       {errors.photo}
                     </div>
                   )}
@@ -663,13 +680,13 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
 
             {step === 'locked' && (
               <div className="bp-taken-box">
-                <div className="mono" style={{ fontSize: 10, color: '#E4573D' }}>
+                <div className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                   21.02.2027 · JLN STADIUM
                 </div>
                 <div className="display" style={{ fontSize: 28, color: '#E8E4E2' }}>
                   {posLabel} <span style={{ color: '#E4573D' }}>LOCKED</span>
                 </div>
-                <p style={{ fontSize: 15, color: '#9A9590', lineHeight: 1.55 }}>
+                <p style={{ fontSize: 16, color: '#C4BEB8', lineHeight: 1.55 }}>
                   Your provisional grid slot is saved on this device. Export your 9:16 Story card and challenge your run club before race night.
                 </p>
 
@@ -683,13 +700,13 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
                   }}
                 >
                   <div>
-                    <div className="mono" style={{ fontSize: 9, color: '#9A9590' }}>DRIVER</div>
-                    <div className="mono" style={{ fontSize: 11, color: '#E8E4E2', marginTop: 2 }}>
+                    <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>DRIVER</div>
+                    <div className="mono" style={{ fontSize: 12, color: '#E8E4E2', marginTop: 2 }}>
                       {cardHolder.name.toUpperCase()}
                     </div>
                   </div>
                   <div>
-                    <div className="mono" style={{ fontSize: 9, color: '#9A9590' }}>5K SEED</div>
+                    <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>5K SEED</div>
                     <div className="mono" style={{ fontSize: 14, color: '#E4573D', marginTop: 2 }}>
                       {cardHolder.fiveKTime}
                     </div>
@@ -705,7 +722,15 @@ export const ClaimOverlay: React.FC<ClaimOverlayProps> = ({
                     disabled={isDownloading}
                   >
                     <Download size={16} strokeWidth={1.5} />
-                    <span>{isDownloading ? 'RENDERING PNG...' : 'DOWNLOAD 9:16 STORY CARD'}</span>
+                    <span>
+                      {isDownloading
+                        ? 'RENDERING PNG...'
+                        : downloadStatus === 'saved'
+                          ? 'CARD PNG DOWNLOADED'
+                          : downloadStatus === 'error'
+                            ? 'DOWNLOAD FAILED — RETRY'
+                            : 'DOWNLOAD 9:16 STORY CARD'}
+                    </span>
                   </TacticalButton>
 
                   <TacticalButton

@@ -1,7 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
 import type { GenderGrid, GridClaim } from '../../data/mockGridData';
 import { SegmentedToggle } from '../ui/SegmentedToggle';
 import { GridPlate } from '../ui/GridPlate';
+import { StartingLights } from '../ui/StartingLights';
 
 export interface Ch04GridProps {
   gender: GenderGrid;
@@ -38,9 +40,9 @@ const CH04_STYLES = `
   align-items: center;
   gap: 16px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 .bp-ch04-layout {
   display: grid;
@@ -64,9 +66,9 @@ const CH04_STYLES = `
   padding-bottom: 12px;
   margin-bottom: 16px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 .bp-ch04-matrix {
   display: grid;
@@ -109,7 +111,7 @@ const CH04_STYLES = `
 }
 .bp-ch04-tower {
   position: sticky;
-  top: 92px;
+  top: 104px;
   border: 1px solid #3A3533;
   border-top: 2px solid #E4573D;
   background: #0b0b0b;
@@ -148,7 +150,7 @@ const CH04_STYLES = `
 }
 .bp-ch04-tower-pos {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: #E4573D;
 }
@@ -158,7 +160,7 @@ const CH04_STYLES = `
 }
 .bp-ch04-tower-name {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   white-space: nowrap;
   overflow: hidden;
@@ -170,13 +172,13 @@ const CH04_STYLES = `
   font-weight: 600;
 }
 .bp-ch04-tower-row[data-open="true"] .bp-ch04-tower-name {
-  color: #6b6663;
+  color: #A8A29C;
 }
 .bp-ch04-tower-time {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 .bp-ch04-tower-row[data-user="true"] .bp-ch04-tower-time {
   color: #050505;
@@ -193,7 +195,7 @@ const CH04_STYLES = `
   }
   .bp-ch04-mobile-strip {
     position: sticky;
-    top: 68px;
+    top: 104px;
     z-index: 25;
     display: flex;
     align-items: center;
@@ -215,7 +217,7 @@ const CH04_STYLES = `
     align-items: center;
     gap: 6px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     color: #E8E4E2;
     cursor: pointer;
@@ -270,6 +272,8 @@ export const Ch04Grid: React.FC<Ch04GridProps> = ({
   userClaim,
 }) => {
   const activeClaims = claims[gender];
+  const [lightsOut, setLightsOut] = useState(false);
+  const matrixRef = useRef<HTMLDivElement>(null);
 
   const stats = useMemo(() => {
     const claimed = Object.keys(activeClaims).length;
@@ -281,17 +285,61 @@ export const Ch04Grid: React.FC<Ch04GridProps> = ({
       ? userClaim
       : Object.values(activeClaims).find((c) => c.isUser) ?? null;
 
+  const handleLightsOutChange = useCallback((isOut: boolean) => {
+    setLightsOut(isOut);
+  }, []);
+
+  // Animate grid slots in right after the five red lights go out (reversible on scroll back up)
+  useEffect(() => {
+    const matrix = matrixRef.current;
+    if (!matrix) return;
+    const slots = Array.from(matrix.querySelectorAll<HTMLElement>('.bp-ch04-plate-slot'));
+    if (slots.length === 0) return;
+
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      gsap.set(slots, { opacity: 1, y: 0, scale: 1 });
+      return;
+    }
+
+    if (lightsOut) {
+      gsap.fromTo(
+        slots,
+        { opacity: 0, y: 20, scale: 0.94 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.42,
+          stagger: { amount: 0.52, from: 'end' },
+          ease: 'power3.out',
+          overwrite: 'auto',
+          clearProps: 'transform',
+        }
+      );
+    } else {
+      gsap.to(slots, {
+        opacity: 0.14,
+        y: 16,
+        scale: 0.96,
+        duration: 0.28,
+        ease: 'power2.in',
+        overwrite: 'auto',
+      });
+    }
+  }, [lightsOut, gender]);
+
   return (
     <section id="grid" className="chapter bp-ch04" aria-label="The Starting Grid — P100 to P1">
       <style>{CH04_STYLES}</style>
       <div className="chapter-inner">
         <div className="bp-ch04-topbar">
           <div>
-            <div className="mono" style={{ fontSize: 11, color: '#E4573D' }}>
+            <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
               04 / THE GRID
             </div>
             <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 4.4vw, 3.8rem)', color: '#E8E4E2', marginTop: 8 }}>
-              CLAIM <span style={{ color: '#E4573D' }}>P100 → P1</span>
+              CLAIM <span style={{ color: '#E4573D' }}>P100</span> → <span style={{ color: '#E4573D' }}>P1</span>
             </h2>
           </div>
 
@@ -352,16 +400,19 @@ export const Ch04Grid: React.FC<Ch04GridProps> = ({
           })}
         </div>
 
+        {/* Five red lights gantry right before the grid: on 1→5 with scroll, all off, then slots animate in */}
+        <StartingLights onLightsOutChange={handleLightsOutChange} />
+
         <div className="bp-ch04-layout">
           {/* Perspective Starting Grid P100 -> P1 */}
           <div className="bp-ch04-tunnel-wrap">
             <div className="bp-ch04-tunnel-label">
               <span>BACK ROW · P100</span>
-              <span style={{ color: '#E4573D' }}>TAP ANY SLOT TO CLAIM OR CHALLENGE</span>
+              <span style={{ color: '#E8E4E2' }}>TAP ANY SLOT TO CLAIM OR CHALLENGE</span>
               <span>POLE · P01</span>
             </div>
 
-            <div className="bp-ch04-matrix">
+            <div ref={matrixRef} className="bp-ch04-matrix" data-lights-out={lightsOut ? 'true' : 'false'}>
               {GRID_POSITIONS_DESC.map((pos) => {
                 const claim = activeClaims[pos];
                 const isUser = Boolean(claim?.isUser || activeUserSlot?.position === pos);
@@ -398,10 +449,10 @@ export const Ch04Grid: React.FC<Ch04GridProps> = ({
           {/* Desktop F1 Broadcast Position Tower (P1–P10 + pinned user slot) */}
           <aside className="bp-ch04-tower" aria-label="Live Position Tower">
             <div className="bp-ch04-tower-head">
-              <span className="mono" style={{ fontSize: 10, color: '#E8E4E2' }}>
+              <span className="mono" style={{ fontSize: 12, color: '#E8E4E2' }}>
                 TIMING TOWER
               </span>
-              <span className="mono" style={{ fontSize: 9, color: '#E4573D' }}>
+              <span className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                 {gender === 'men' ? 'MEN' : 'WOMEN'}
               </span>
             </div>
@@ -431,7 +482,7 @@ export const Ch04Grid: React.FC<Ch04GridProps> = ({
 
             {activeUserSlot && activeUserSlot.position > 10 && (
               <div style={{ borderTop: '1px solid #E4573D', paddingTop: 8 }}>
-                <div className="mono" style={{ fontSize: 9, color: '#9A9590', marginBottom: 4 }}>
+                <div className="mono" style={{ fontSize: 12, color: '#C4BEB8', marginBottom: 4 }}>
                   YOUR LOCKED SLOT
                 </div>
                 <button
@@ -451,7 +502,7 @@ export const Ch04Grid: React.FC<Ch04GridProps> = ({
               </div>
             )}
 
-            <div className="mono" style={{ fontSize: 9, color: '#9A9590', paddingTop: 4 }}>
+            <div className="mono" style={{ fontSize: 12, color: '#C4BEB8', paddingTop: 4 }}>
               PROVISIONAL GRID · VERIFIED ON RACE NIGHT
             </div>
           </aside>

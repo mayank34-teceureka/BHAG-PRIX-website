@@ -110,6 +110,7 @@ export function initScrollReveals(): () => void {
     }
 
     // 3b. STARTING GRID (04 / THE GRID) — SIDEWAYS SLIDE-IN ON SCROLL
+    // (Individual grid plate entrance is sequenced right after the 5-light gantry goes out in StartingLights/Ch04Grid.)
     const gridWrap = document.querySelector<HTMLElement>('.bp-ch04-tunnel-wrap');
     const gridTower = document.querySelector<HTMLElement>('.bp-ch04-tower');
     if (gridWrap) {
@@ -148,35 +149,6 @@ export function initScrollReveals(): () => void {
           },
         }
       );
-    }
-
-    // Alternate rows of grid plates slide in sharply from LEFT & RIGHT as you scroll!
-    const gridPlates = Array.from(document.querySelectorAll<HTMLElement>('.bp-ch04-matrix > *'));
-    if (gridPlates.length > 0) {
-      const cols = window.innerWidth <= 560 ? 2 : window.innerWidth <= 1023 ? 4 : 5;
-      for (let i = 0; i < gridPlates.length; i += cols) {
-        const row = gridPlates.slice(i, i + cols);
-        const rowIndex = Math.floor(i / cols);
-        const fromLeft = rowIndex % 2 === 0;
-        gsap.fromTo(
-          row,
-          { x: fromLeft ? -slideDist : slideDist, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: isPhone ? 0.45 : 0.58,
-            stagger: isPhone ? 0.02 : 0.035,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: row[0],
-              start: 'top 95%',
-              end: 'bottom 4%',
-              toggleActions: 'play reverse play reverse',
-            },
-          }
-        );
-      }
     }
 
     // 3c. GRID ARCHIVE (05 / HELMET WALL) — SIDEWAYS CARD REVEAL
@@ -240,8 +212,31 @@ export function initScrollReveals(): () => void {
       else tweens.push({ el, fromX: 0, fromY: isPhone ? 24 : 42 });
     });
 
+    // UNIFIED HEADING ANIMATION — identical entrance on every section h2
+    document.querySelectorAll('main section:not(#hero) h2').forEach((el) => {
+      if (el.closest('#manifesto')) return;
+      gsap.fromTo(
+        el,
+        { y: 28, x: 0, opacity: 0 },
+        {
+          y: 0,
+          x: 0,
+          opacity: 1,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            end: 'bottom 8%',
+            toggleActions: 'play reverse play reverse',
+          },
+        }
+      );
+    });
+
     const autoTargets = document.querySelectorAll(
-      'main section:not(#hero) h2, main section:not(#hero) h3, main section:not(#hero) .bp-ch03-stat-val, main section:not(#hero) .bp-ch06-photo-tile, main section:not(#hero) .bp-ch07-tier, main section:not(#hero) .bp-ch08-logo-cell'
+      'main section:not(#hero) h3, main section:not(#hero) .bp-ch03-stat-val, main section:not(#hero) .bp-ch06-photo-tile, main section:not(#hero) .bp-ch07-tier, main section:not(#hero) .bp-ch08-logo-cell'
     );
     autoTargets.forEach((el, idx) => {
       if (el.hasAttribute('data-reveal') || el.closest('#manifesto')) return;

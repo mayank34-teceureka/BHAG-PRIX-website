@@ -23,7 +23,7 @@ const COLORS = {
   coralDim: '#7A2216',
   coralFaint: '#3E100B',
   white: '#E8E4E2',
-  muted: '#9A9590',
+  muted: '#C4BEB8',
   border: '#2A2625',
   borderStrong: '#3A3533',
 };
@@ -489,10 +489,26 @@ export async function generateDriverCardDataUrl(data: DriverCardExportData): Pro
 export async function downloadDriverCardPng(data: DriverCardExportData): Promise<void> {
   const dataUrl = await generateDriverCardDataUrl(data);
   const posLabel = formatPos(data.position);
-  const link = document.createElement('a');
-  link.href = dataUrl;
-  link.download = `bhag-prix-${data.gender}-${posLabel}.png`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  const filename = `bhag-prix-${data.gender}-${posLabel}.png`;
+
+  try {
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = filename;
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+  } catch {
+    const link = document.createElement('a');
+    link.href = dataUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
 }

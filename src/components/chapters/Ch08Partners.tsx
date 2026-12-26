@@ -17,9 +17,9 @@ const CH08_STYLES = `
   padding-bottom: 10px;
   margin-bottom: 16px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 .bp-ch08-wall {
   display: grid;
@@ -51,7 +51,7 @@ const CH08_STYLES = `
   text-transform: uppercase;
 }
 .bp-ch08-cell--sponsor .bp-ch08-name {
-  color: #9A9590;
+  color: #C4BEB8;
 }
 .bp-ch08-cell--sponsor:hover .bp-ch08-name {
   color: #E8E4E2;
@@ -74,7 +74,7 @@ const CH08_STYLES = `
   padding: 0 16px;
   border: 1px solid #3A3533;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: #E8E4E2;
   text-transform: uppercase;
@@ -100,11 +100,11 @@ export const Ch08Partners: React.FC = () => {
       <style>{CH08_STYLES}</style>
       <div className="chapter-inner" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
         <div>
-          <div className="mono" style={{ fontSize: 11, color: '#E4573D' }}>
+          <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
             08 / PARTNERS
           </div>
           <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 4.2vw, 3.6rem)', color: '#E8E4E2', marginTop: 8 }}>
-            CREWS <span style={{ color: '#E4573D' }}>FIRST</span>
+            CREWS FIRST
           </h2>
         </div>
 
@@ -117,7 +117,7 @@ export const Ch08Partners: React.FC = () => {
           <div className="bp-ch08-wall">
             {PARTNER_CLUBS.map((club, i) => (
               <div key={club} className="bp-ch08-cell">
-                <span className="mono" style={{ fontSize: 9, color: '#E4573D' }}>
+                <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                   C-0{i + 1}
                 </span>
                 <span className="bp-ch08-name">{club}</span>
@@ -135,7 +135,7 @@ export const Ch08Partners: React.FC = () => {
           <div className="bp-ch08-wall">
             {PARTNER_SPONSORS.map((sponsor, i) => (
               <div key={sponsor} className="bp-ch08-cell bp-ch08-cell--sponsor">
-                <span className="mono" style={{ fontSize: 9, color: '#524d4a' }}>
+                <span className="mono" style={{ fontSize: 12, color: '#9E9892' }}>
                   P-0{i + 1}
                 </span>
                 <span className="bp-ch08-name">{sponsor}</span>
@@ -145,7 +145,7 @@ export const Ch08Partners: React.FC = () => {
         </div>
 
         <div className="bp-ch08-enquiry">
-          <span className="mono" style={{ fontSize: 11, color: '#9A9590' }}>
+          <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
             BRING YOUR BRAND OR RUN CREW TO JLN STADIUM
           </span>
           <a href="mailto:partners@bhagprix.in" className="bp-ch08-mail">

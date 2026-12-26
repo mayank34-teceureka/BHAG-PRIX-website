@@ -75,7 +75,7 @@ const COMPONENT_CSS = `
 .bhag-grid-plate[data-state='TAKEN'] {
   background: #0a0a0a;
   border: 1px solid #2a2625;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 
 .bhag-grid-plate[data-state='TAKEN']:hover {
@@ -126,7 +126,7 @@ const COMPONENT_CSS = `
 }
 
 .bhag-grid-plate__badge {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.1em;
@@ -137,10 +137,10 @@ const COMPONENT_CSS = `
 }
 
 .bhag-grid-plate__time {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0.08em;
-  color: #9A9590;
+  color: #C4BEB8;
   opacity: 0.85;
 }
 
@@ -158,11 +158,11 @@ const COMPONENT_CSS = `
 }
 
 .bhag-grid-plate__status {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 
 .bhag-grid-plate[data-state='SELECTED'] .bhag-grid-plate__status {
@@ -171,7 +171,7 @@ const COMPONENT_CSS = `
 
 .bhag-grid-plate__name {
   width: 100%;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: 0.06em;
@@ -183,7 +183,7 @@ const COMPONENT_CSS = `
 
 .bhag-grid-plate__handle {
   width: 100%;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.1;
   letter-spacing: 0.04em;
   text-transform: lowercase;

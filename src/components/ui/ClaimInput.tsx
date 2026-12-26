@@ -33,12 +33,12 @@ const COMPONENT_CSS = `
 
 .bhag-claim-field__label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 
 .bhag-claim-field__req {
@@ -48,10 +48,10 @@ const COMPONENT_CSS = `
 
 .bhag-claim-field__hint {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #9A9590;
+  color: #C4BEB8;
   opacity: 0.72;
 }
 
@@ -95,7 +95,7 @@ const COMPONENT_CSS = `
 
 .bhag-claim-field__input:disabled {
   border-bottom-color: #2A2625;
-  color: #9A9590;
+  color: #C4BEB8;
   cursor: not-allowed;
 }
 
@@ -110,7 +110,7 @@ const COMPONENT_CSS = `
 
 .bhag-claim-field__error {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.3;
   letter-spacing: 0.1em;
   text-transform: uppercase;

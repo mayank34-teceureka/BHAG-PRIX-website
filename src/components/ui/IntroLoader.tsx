@@ -116,9 +116,9 @@ const INTRO_STYLES = `
 }
 .bp-intro__sub {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.2em;
-  color: #9A9590;
+  color: #C4BEB8;
   text-transform: uppercase;
   text-align: center;
 }
@@ -162,9 +162,9 @@ const INTRO_STYLES = `
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.16em;
-  color: #9A9590;
+  color: #C4BEB8;
   font-variant-numeric: tabular-nums;
 }
 .bp-intro__skip {
@@ -176,9 +176,9 @@ const INTRO_STYLES = `
   padding: 0 14px;
   border: 1px solid #3A3533;
   background: rgba(5, 5, 5, 0.85);
-  color: #9A9590;
+  color: #C4BEB8;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;

@@ -65,7 +65,7 @@ const CH02_STYLES = `
   border: 1px solid #3A3533;
   background: rgba(5, 5, 5, 0.8);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: #E8E4E2;
   text-transform: uppercase;
@@ -90,20 +90,20 @@ const CH02_STYLES = `
 .bp-ch02-fact-val {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2.5rem);
-  color: #E8E4E2;
+  color: #E4573D;
   font-variant-numeric: tabular-nums;
 }
 .bp-ch02-fact-label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: #E4573D;
+  color: #E8E4E2;
 }
 .bp-ch02-fact-detail {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 @media (max-width: 767px) {
   .bp-ch02 {
@@ -136,20 +136,20 @@ export const Ch02Arena: React.FC<Ch02ArenaProps> = ({ hasWebGL = true }) => {
 
       <div className="chapter-inner bp-ch02-top">
         <div className="bp-ch02-rail">
-          <div className="mono" style={{ fontSize: 11, color: '#E4573D' }}>
+          <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
             02 / THE ARENA
           </div>
           <h2 className="display" style={{ fontSize: 'clamp(1.6rem, 3.8vw, 3.2rem)', color: '#E8E4E2', marginTop: 8 }}>
             {VENUE_NAME}
           </h2>
-          <div className="mono" style={{ fontSize: 11, color: '#9A9590', marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Compass size={13} strokeWidth={1.5} color="#E4573D" />
+          <div className="mono" style={{ fontSize: 12, color: '#C4BEB8', marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Compass size={13} strokeWidth={1.5} color="#C4BEB8" />
             <span>{COORDINATES}</span>
           </div>
         </div>
 
         <div className="bp-ch02-hint">
-          <Move size={13} strokeWidth={1.5} color="#E4573D" />
+          <Move size={13} strokeWidth={1.5} color="#C4BEB8" />
           <span>DRAG TO EXPLORE · MOVE TO FLOW</span>
         </div>
       </div>

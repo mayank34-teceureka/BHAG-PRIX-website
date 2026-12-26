@@ -23,12 +23,12 @@ const COMPONENT_CSS = `
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  color: #9A9590;
+  color: #C4BEB8;
   white-space: nowrap;
   cursor: pointer;
   pointer-events: auto;
@@ -58,7 +58,7 @@ const COMPONENT_CSS = `
   .bhag-sound-toggle {
     min-height: 44px;
     padding: 8px 12px;
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 `;

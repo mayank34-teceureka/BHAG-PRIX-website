@@ -917,9 +917,23 @@ export function MasterCanvas({ scrollProgressRef, onWebGLFail }: MasterCanvasPro
         carOrbitLocal = clamp01((vh - rect.top) / (vh + rect.height));
       }
 
+      // Measure actual DOM position of #arena so the top-down -> start-line flight happens ON #arena
+      // across EVERY viewport size (390px mobile AND 1280px+ desktop)!
+      const arenaEl = document.getElementById('arena');
+      let arenaDive = 0;
+      let useArenaDive = false;
+      if (arenaEl) {
+        const aRect = arenaEl.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        // 0 when #arena top enters bottom of viewport; 1 when #arena bottom reaches mid-viewport
+        const span = Math.max(vh * 0.65, aRect.height + vh * 0.25);
+        arenaDive = clamp01((vh - aRect.top) / span);
+        useArenaDive = aRect.top < vh && aRect.bottom > -vh * 0.35;
+      }
+
       // Compute layer visibility envelopes
-      const stadiumHeroOpacity = 1.0 - smoothstep(0.11, 0.21, p) * 0.55;
-      const stadiumArenaBoost = smoothstep(0.20, 0.28, p) * 0.55;
+      const stadiumHeroOpacity = 1.0 - smoothstep(0.08, 0.22, p) * 0.28;
+      const stadiumArenaBoost = useArenaDive ? 0.45 : smoothstep(0.20, 0.28, p) * 0.55;
       const stadiumCarClear = 1.0 - smoothstep(0.08, 0.65, carInView);
       const stadiumGridClear = 1.0 - smoothstep(0.32, 0.46, p);
       const stadiumFinaleReturn = smoothstep(0.86, 0.95, p) * 0.68;
@@ -928,7 +942,6 @@ export function MasterCanvas({ scrollProgressRef, onWebGLFail }: MasterCanvasPro
       );
 
       const stadiumDissolve =
-        smoothstep(0.10, 0.20, p) * (1.0 - smoothstep(0.21, 0.28, p)) * 0.22 +
         smoothstep(0.05, 0.85, carInView) * 0.45;
 
       const carOpacity = carReady ? Math.max(carInView, smoothstep(0.28, 0.34, p) * (1.0 - smoothstep(0.49, 0.55, p)) * (carStageEl ? 0 : 1)) : 0;
@@ -942,12 +955,12 @@ export function MasterCanvas({ scrollProgressRef, onWebGLFail }: MasterCanvasPro
       pointerSpeed *= Math.exp(-4.5 * dt);
       const flowZone =
         (1.0 - smoothstep(0.14, 0.21, p)) * 0.75 +
-        smoothstep(0.20, 0.27, p) * (1.0 - smoothstep(0.35, 0.42, p)) * 1.45;
+        (useArenaDive ? 1.35 : 0);
       const targetFlow = pointerActive ? flowZone : flowZone * 0.12;
       stadium.uniforms.uFlow.value += (targetFlow - stadium.uniforms.uFlow.value) * Math.min(1, dt * 6);
       stadium.uniforms.uFlowSpeed.value = pointerSpeed;
 
-      // Scroll-driven camera choreography (DOM-locked for Safety Car so it's always razor sharp!)
+      // Scroll-driven camera choreography (DOM-locked for Arena dive & Safety Car!)
       const orbitDrift = elapsed * 0.032;
       if (carInView > 0.15 && carReady) {
         // DRAMATIC LOW-ANGLE F1 SAFETY CAR ORBIT (locks cleanly to #safety-car-stage)
@@ -956,32 +969,33 @@ export function MasterCanvas({ scrollProgressRef, onWebGLFail }: MasterCanvasPro
         const carY = lerp(2.15, 3.85, Math.sin(carOrbitLocal * Math.PI * 0.85));
         camPos.set(Math.cos(carAng) * carR, carY, Math.sin(carAng) * carR);
         camTarget.set(0, 1.0, 0);
-      } else if (p < 0.12) {
-        // 0.00–0.12 HERO: dramatic wide aerial orbit of JLN Stadium
-        const t = p / 0.12;
-        const ang = 0.62 + t * 0.48 + orbitDrift;
-        const r = lerp(136, 118, t);
-        const y = lerp(52, 42, t);
-        camPos.set(Math.cos(ang) * r, y, Math.sin(ang) * r * 0.88);
-        camTarget.set(0, 6, 0);
+      } else if (useArenaDive) {
+        // STADIUM DIVE (DOM-LOCKED to #arena): fly smoothly from high top-down view straight down to the 9-lane start line!
+        const t = smoothstep(0.0, 0.92, arenaDive);
+        const topAng = 0.72 + orbitDrift * 0.5;
+        const topX = Math.cos(topAng) * 44;
+        const topZ = Math.sin(topAng) * 44 * 0.92;
+        const easeY = Math.pow(t, 0.78);
+        camPos.set(
+          lerp(topX, 35.5, t),
+          lerp(116, 4.6, easeY),
+          lerp(topZ, 13.3, t),
+        );
+        camTarget.set(
+          lerp(0, 8.5, t),
+          lerp(0, 1.1, t),
+          lerp(0, 13.3, t),
+        );
       } else if (p < 0.22) {
-        // 0.12–0.22 MANIFESTO: pull back & elevate slightly so text stays razor sharp
-        const t = smoothstep(0.12, 0.22, p);
-        const baseAng = 1.1 + orbitDrift;
-        const r = lerp(118, 148, t);
-        const y = lerp(42, 66, t);
-        camPos.set(Math.cos(baseAng) * r, y, Math.sin(baseAng) * r * 0.9);
-        camTarget.set(0, lerp(6, 2, t), 0);
-      } else if (p < 0.36) {
-        // 0.22–0.36 ARENA: dive down over X-braced facade into the 2-tier bowl & 9-lane track
-        const t = smoothstep(0.22, 0.36, p);
-        const ang = lerp(1.1 + orbitDrift, 0.42, t);
-        const r = lerp(148, 50, t);
-        const y = lerp(66, 16.5, t);
-        camPos.set(Math.cos(ang) * r, y, Math.sin(ang) * r * 0.78);
-        camTarget.set(lerp(0, 6, t), lerp(2, 1.5, t), 0);
+        // HERO / MANIFESTO: high top-down aerial view of the illuminated JLN Stadium oval
+        const t = clamp01(p / 0.22);
+        const ang = 0.56 + t * 0.18 + orbitDrift;
+        const r = lerp(52, 44, t);
+        const y = lerp(130, 116, t);
+        camPos.set(Math.cos(ang) * r, y, Math.sin(ang) * r * 0.92);
+        camTarget.set(0, 0, 0);
       } else if (p < 0.52) {
-        // 0.36–0.52 FORMAT / SAFETY CAR: dramatic low-angle orbit around full F1 car
+        // FORMAT / SAFETY CAR: hold near start line & blend smoothly into F1 car orbit
         const t = smoothstep(0.32, 0.52, p);
         const blendIn = smoothstep(0.32, 0.37, p);
         const carAng = lerp(-0.82, 2.55, t) + elapsed * 0.14;
@@ -990,9 +1004,9 @@ export function MasterCanvas({ scrollProgressRef, onWebGLFail }: MasterCanvasPro
         tmpPos.set(Math.cos(carAng) * carR, carY, Math.sin(carAng) * carR);
         tmpTarget.set(0, 1.05, 0);
 
-        tmpExit.set(Math.cos(0.42) * 50, 16.5, Math.sin(0.42) * 50 * 0.78);
+        tmpExit.set(35.5, 4.6, 13.3);
         camPos.lerpVectors(tmpExit, tmpPos, blendIn);
-        tmpExit.set(6, 1.5, 0);
+        tmpExit.set(8.5, 1.1, 13.3);
         camTarget.lerpVectors(tmpExit, tmpTarget, blendIn);
       } else if (p < 0.70) {
         // 0.52–0.70 GRID: centered perspective corridor behind DOM P100->P1 grid

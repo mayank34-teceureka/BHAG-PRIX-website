@@ -50,7 +50,7 @@ const CH07_STYLES = `
   border: 1px solid #3A3533;
   padding: 5px 10px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: #E8E4E2;
 }
@@ -70,7 +70,7 @@ const CH07_STYLES = `
 .bp-ch07-price {
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 2.6vw, 2.4rem);
-  color: #E8E4E2;
+  color: #E4573D;
   margin-top: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -86,8 +86,8 @@ const CH07_STYLES = `
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 14px;
-  color: #9A9590;
+  font-size: 16px;
+  color: #C4BEB8;
   line-height: 1.45;
 }
 @media (max-width: 1023px) {
@@ -107,24 +107,13 @@ export const Ch07KitTickets: React.FC<Ch07KitTicketsProps> = ({ onClaimEntry }) 
       <div className="chapter-inner">
         <div className="bp-ch07-head">
           <div>
-            <div className="mono" style={{ fontSize: 11, color: '#E4573D' }}>
+            <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
               07 / KIT + TICKETS
             </div>
             <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 4.2vw, 3.6rem)', color: '#E8E4E2', marginTop: 8 }}>
-              RACE <span style={{ color: '#E4573D' }}>PASSES</span>
+              RACE PASSES
             </h2>
           </div>
-
-          <TacticalButton
-            variant="primary"
-            size="md"
-            href={TICKETS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>REGISTER ON DISTRICT</span>
-            <ExternalLink size={14} strokeWidth={1.5} />
-          </TacticalButton>
         </div>
 
         {/* Editorial Kit Showcase */}
@@ -146,13 +135,13 @@ export const Ch07KitTickets: React.FC<Ch07KitTicketsProps> = ({ onClaimEntry }) 
               <div className="bp-ch07-tier-inner">
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                    <span className="mono" style={{ fontSize: 10, color: '#9A9590' }}>
+                    <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                       {tier.code}
                     </span>
                     <span
                       className="mono"
                       style={{
-                        fontSize: 9,
+                        fontSize: 12,
                         padding: '3px 7px',
                         background: tier.recommended ? '#E4573D' : '#050505',
                         color: tier.recommended ? '#050505' : '#E4573D',
@@ -190,7 +179,7 @@ export const Ch07KitTickets: React.FC<Ch07KitTicketsProps> = ({ onClaimEntry }) 
                   </TacticalButton>
                 ) : (
                   <TacticalButton
-                    variant={tier.recommended ? 'filled' : 'primary'}
+                    variant="ghost"
                     size="lg"
                     fullWidth
                     href={TICKETS_URL}

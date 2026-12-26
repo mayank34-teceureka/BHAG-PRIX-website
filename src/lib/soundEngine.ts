@@ -2,8 +2,7 @@
  * BHAG PRIX Audio Engine:
  * - Looping background anthem (/assets/audio/bhag-prix-anthem.mp3) with smooth fade-in
  * - Optional Web Audio UI clicks, chapter ticks, lights-out beeps & lock impact
- * - Handles browser autoplay policies cleanly: attempts autoplay on load,
- *   falls back to starting on the first user gesture unless manually muted.
+ * - Starts OFF by default — only plays when the user explicitly toggles sound on.
  */
 const ANTHEM_URL = '/assets/audio/bhag-prix-anthem.mp3';
 const TARGET_VOLUME = 0.48;
@@ -15,7 +14,7 @@ class SoundEngine {
   private audio: HTMLAudioElement | null = null;
   private fadeTimer: number | null = null;
   private listeners = new Set<Listener>();
-  private userMuted = false;
+  private userMuted = true;
   public enabled = false;
 
   public subscribe(fn: Listener): () => void {
@@ -32,7 +31,7 @@ class SoundEngine {
     if (!this.audio) {
       const el = new Audio(ANTHEM_URL);
       el.loop = true;
-      el.preload = 'auto';
+      el.preload = 'none';
       el.volume = 0;
       el.setAttribute('playsinline', '');
       this.audio = el;

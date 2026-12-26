@@ -128,7 +128,7 @@ const CH05_STYLES = `
   flex-direction: column;
   gap: 20px;
   position: sticky;
-  top: 92px;
+  top: 104px;
 }
 .bp-ch05-panel {
   border: 1px solid #3A3533;
@@ -222,11 +222,11 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
       <div className="chapter-inner">
         <div className="bp-ch05-header">
           <div>
-            <div className="mono" style={{ fontSize: 11, color: '#E4573D' }}>
+            <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
               05 / GRID ARCHIVE
             </div>
             <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 4.2vw, 3.6rem)', color: '#E8E4E2', marginTop: 8 }}>
-              HELMET <span style={{ color: '#E4573D' }}>WALL</span>
+              HELMET WALL
             </h2>
           </div>
 
@@ -254,7 +254,7 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
         <div className="bp-ch05-body">
           {/* P1–P100 Helmet Archive Grid */}
           <div>
-            <div className="mono" style={{ fontSize: 10, color: '#9A9590', marginBottom: 12 }}>
+            <div className="mono" style={{ fontSize: 12, color: '#C4BEB8', marginBottom: 12 }}>
               SHOWING {visibleSlots.length} OF 100 · HOVER OR TAP CLAIMED CARDS FOR TELEMETRY
             </div>
             <div className="bp-ch05-grid">
@@ -285,7 +285,7 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
                           className="mono"
                           style={{
                             fontSize: 12,
-                            color: claim ? '#E4573D' : '#9A9590',
+                            color: claim ? '#E4573D' : '#C4BEB8',
                             fontWeight: claim ? 600 : 400,
                           }}
                         >
@@ -293,7 +293,7 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
                         </span>
                         <span
                           className="mono"
-                          style={{ fontSize: 9, color: claim ? '#E8E4E2' : '#524d4a' }}
+                          style={{ fontSize: 12, color: claim ? '#E8E4E2' : '#9E9892' }}
                         >
                           {claim ? (claim.isUser ? 'YOU' : 'LOCKED') : 'OPEN'}
                         </span>
@@ -333,14 +333,14 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
                             >
                               {claim.name}
                             </div>
-                            <div className="mono" style={{ fontSize: 9, color: '#9A9590' }}>
+                            <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                               {claim.fiveKTime}
                             </div>
                           </div>
                         </>
                       ) : (
-                        <div className="mono" style={{ fontSize: 9, color: '#3A3533' }}>
-                          UNCLAIMED
+                        <div className="mono" style={{ fontSize: 12, color: '#9E9892' }}>
+                          OPEN SLOT
                         </div>
                       )}
                     </div>
@@ -353,13 +353,13 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
                           loading="lazy"
                         />
                         <div className="bp-ch05-card-hover-meta">
-                          <div className="mono" style={{ fontSize: 9, color: '#E4573D' }}>
+                          <div className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                             {claim.club}
                           </div>
                           <div
                             className="mono"
                             style={{
-                              fontSize: 11,
+                              fontSize: 12,
                               color: '#E8E4E2',
                               marginTop: 2,
                               display: 'flex',
@@ -382,10 +382,10 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
           <aside className="bp-ch05-sidebar">
             <div className="bp-ch05-panel">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <span className="mono" style={{ fontSize: 11, color: '#E8E4E2' }}>
+                <span className="mono" style={{ fontSize: 12, color: '#E8E4E2' }}>
                   CLUB STANDINGS
                 </span>
-                <span className="mono" style={{ fontSize: 9, color: '#E4573D' }}>
+                <span className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                   LIVE CLAIMS
                 </span>
               </div>
@@ -396,21 +396,21 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
                   return (
                     <div key={row.club} className="bp-ch05-club-row">
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                        <span className="mono" style={{ fontSize: 10, color: '#E8E4E2' }}>
+                        <span className="mono" style={{ fontSize: 12, color: '#E8E4E2' }}>
                           <span style={{ color: '#E4573D', marginRight: 6 }}>
                             {String(idx + 1).padStart(2, '0')}
                           </span>
                           {row.club}
                         </span>
-                        <span className="mono" style={{ fontSize: 11, color: '#E8E4E2', fontWeight: 600 }}>
+                        <span className="mono" style={{ fontSize: 12, color: '#E8E4E2', fontWeight: 600 }}>
                           {row.claims}
                         </span>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
-                        <span className="mono" style={{ fontSize: 9, color: '#9A9590' }}>
+                        <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                           {row.city} · BEST P{String(row.topPosition).padStart(2, '0')}
                         </span>
-                        <span className="mono" style={{ fontSize: 9, color: '#E4573D' }}>
+                        <span className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                           +{row.weeklyDelta} WK
                         </span>
                       </div>
@@ -429,13 +429,13 @@ export const Ch05Archive: React.FC<Ch05ArchiveProps> = ({
             <div className="bp-ch05-panel" style={{ padding: 0 }}>
               <Helmet3DViewer className="bp-ch05-helmet" />
               <div style={{ padding: 16 }}>
-                <div className="mono" style={{ fontSize: 10, color: '#E4573D' }}>
+                <div className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                   EDITION 01 / PADDOCK ARTIFACT
                 </div>
                 <div className="display" style={{ fontSize: 16, color: '#E8E4E2', marginTop: 6 }}>
                   CORAL HELMET
                 </div>
-                <p style={{ fontSize: 13, color: '#9A9590', marginTop: 6, lineHeight: 1.5 }}>
+                <p style={{ fontSize: 16, color: '#C4BEB8', marginTop: 8, lineHeight: 1.55 }}>
                   Interactive 3D wireframe shell commissioned for the top podium finishers under JLN&apos;s lights.
                 </p>
               </div>

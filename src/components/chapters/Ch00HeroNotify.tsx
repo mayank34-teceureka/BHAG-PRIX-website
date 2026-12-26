@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowDown, ExternalLink, Film } from 'lucide-react';
 import { CITY_NAME, RACE_DATE_SHORT, TICKETS_URL, VENUE_NAME } from '../../data/raceData';
 import { TacticalButton } from '../ui/TacticalButton';
+import { HeroLiquidReveal } from '../ui/HeroLiquidReveal';
 
 export interface Ch00HeroNotifyProps {
   hasWebGL?: boolean;
@@ -53,9 +54,9 @@ const CH00_STYLES = `
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: #9A9590;
+  color: #C4BEB8;
   text-transform: uppercase;
 }
 .bp-ch00-title {
@@ -98,9 +99,9 @@ const CH00_STYLES = `
   padding: 0 12px;
   border: 1px solid #3A3533;
   background: rgba(5, 5, 5, 0.78);
-  color: #9A9590;
+  color: #C4BEB8;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
@@ -115,26 +116,24 @@ const CH00_STYLES = `
 }
 @media (max-width: 767px) {
   .bp-ch00-content {
-    padding-bottom: calc(116px + env(safe-area-inset-bottom));
+    padding-bottom: 24px;
     gap: 16px;
   }
   .bp-ch00-eyebrow {
-    font-size: 10px;
+    font-size: 12px;
     gap: 8px;
   }
   .bp-ch00-title {
     font-size: min(17.5vw, 4.6rem);
-    line-height: 0.9;
+    line-height: 0.95;
   }
   .bp-ch00-actions {
     display: none;
   }
   .bp-ch00-thumb-bar {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(44px + env(safe-area-inset-bottom));
-    z-index: 44;
+    position: relative;
+    z-index: 2;
+    width: 100%;
     display: grid;
     grid-template-columns: 1.25fr 1fr;
     gap: 8px;
@@ -142,6 +141,7 @@ const CH00_STYLES = `
     border: 1px solid #2A2625;
     border-top: 1px solid #E4573D;
     padding: 8px;
+    margin-top: 8px;
   }
 }
 `;
@@ -189,6 +189,13 @@ export const Ch00HeroNotify: React.FC<Ch00HeroNotifyProps> = ({
         {(showVideo || !hasWebGL) && <div className="bp-ch00-scrim" />}
       </div>
 
+      {/* Liquid cursor reveal: wireframe stadium -> floodlit night stadium */}
+      <HeroLiquidReveal
+        imageSrc="/assets/images/jln-floodlit-hero.jpg"
+        fallbackSrc="/assets/images/jln-poster.jpg"
+        enabled={hasWebGL && !showVideo}
+      />
+
       <div className="chapter-inner bp-ch00-content">
         <div className="bp-ch00-eyebrow">
           <span style={{ color: '#E4573D' }}>●</span>
@@ -205,6 +212,11 @@ export const Ch00HeroNotify: React.FC<Ch00HeroNotifyProps> = ({
             <Film size={12} strokeWidth={1.5} />
             <span>{ambientVideoOn ? 'AMBIENT FILM: ON' : 'AMBIENT FILM: OFF'}</span>
           </button>
+          {hasWebGL && !showVideo && (
+            <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
+              MOVE / DRAG TO FLOODLIGHT
+            </span>
+          )}
         </div>
 
         <h1 className="bp-ch00-title">
@@ -212,7 +224,7 @@ export const Ch00HeroNotify: React.FC<Ch00HeroNotifyProps> = ({
             BHAG
           </span>
           <br />
-          <span data-hero-line="prix" style={{ display: 'inline-block', color: '#E4573D', willChange: 'transform, opacity' }}>
+          <span data-hero-line="prix" style={{ display: 'inline-block', color: '#E8E4E2', willChange: 'transform, opacity' }}>
             PRIX
           </span>
         </h1>
@@ -222,7 +234,7 @@ export const Ch00HeroNotify: React.FC<Ch00HeroNotifyProps> = ({
             <p style={{ fontSize: 16, color: '#E8E4E2', lineHeight: 1.45 }}>
               India&apos;s first night stadium race. 100 men. 100 women. 5K qualifier into a 1-mile rolling final under the floodlights.
             </p>
-            <span className="mono" style={{ fontSize: 11, color: '#9A9590' }}>
+            <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
               CLAIM YOUR PROVISIONAL P1–P100 SLOT. NO PAYMENT REQUIRED.
             </span>
           </div>
@@ -233,7 +245,7 @@ export const Ch00HeroNotify: React.FC<Ch00HeroNotifyProps> = ({
               <ArrowDown size={16} strokeWidth={1.5} />
             </TacticalButton>
             <TacticalButton
-              variant="primary"
+              variant="ghost"
               size="lg"
               href={TICKETS_URL}
               target="_blank"

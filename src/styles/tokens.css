@@ -16,7 +16,7 @@
   --coral-alpha-12: rgba(228, 87, 61, 0.12);
   --coral-alpha-25: rgba(228, 87, 61, 0.25);
   --white: #E8E4E2;
-  --muted: #9A9590;
+  --muted: #C4BEB8;
   --border: #2A2625;
   --border-strong: #3A3533;
 
@@ -26,9 +26,9 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* HUD & Safe Areas */
-  --hud-inset: 20px;
-  --hud-top-safe: 88px;
-  --hud-bot-safe: 64px;
+  --hud-inset: 16px;
+  --hud-top-safe: 96px;
+  --hud-bot-safe: 72px;
   --margin-x: 4vw;
 
   /* Strict Geometry */
@@ -47,8 +47,8 @@
 
 @media (max-width: 767px) {
   :root {
-    --hud-inset: 16px;
-    --hud-top-safe: 76px;
+    --hud-inset: 12px;
+    --hud-top-safe: 118px;
     --hud-bot-safe: 84px;
     --margin-x: 16px;
   }
@@ -131,7 +131,7 @@ img, video {
 .display {
   font-family: var(--font-display);
   text-transform: uppercase;
-  line-height: 0.94;
+  line-height: 1.12;
   letter-spacing: 0.04em;
 }
 
@@ -183,16 +183,22 @@ img, video {
   }
 }
 
-/* Layout helpers */
+/* Layout helpers — generous breathing room between sections */
 .chapter {
   position: relative;
   z-index: var(--z-content);
   width: 100%;
-  min-height: 100vh;
-  padding: calc(var(--hud-top-safe) + env(safe-area-inset-top)) var(--margin-x) calc(var(--hud-bot-safe) + env(safe-area-inset-bottom));
+  min-height: 100svh;
+  padding: calc(var(--hud-top-safe) + 56px + env(safe-area-inset-top)) var(--margin-x) calc(var(--hud-bot-safe) + 72px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .chapter {
+    padding: calc(var(--hud-top-safe) + 28px + env(safe-area-inset-top)) var(--margin-x) calc(var(--hud-bot-safe) + 52px + env(safe-area-inset-bottom));
+  }
 }
 
 .chapter-inner {
@@ -215,7 +221,7 @@ img, video {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--white);

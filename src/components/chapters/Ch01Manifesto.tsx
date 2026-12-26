@@ -34,19 +34,19 @@ const CH01_STYLES = `
 }
 .bp-ch01-kicker {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.16em;
-  color: #9A9590;
+  color: #C4BEB8;
   text-transform: uppercase;
 }
 .bp-ch01-statement {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.22em 0.34em;
+  gap: 0.28em 0.36em;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 5.4vw, 4.9rem);
-  line-height: 1.08;
+  font-size: clamp(1.8rem, 5.4vw, 4.9rem);
+  line-height: 1.18;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   font-weight: 400;
@@ -54,7 +54,7 @@ const CH01_STYLES = `
 }
 .bp-ch01-word {
   transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1);
-  color: #3A3533;
+  color: #9A948E;
 }
 .bp-ch01-word[data-lit="true"] {
   color: #E8E4E2;
@@ -98,9 +98,9 @@ const CH01_STYLES = `
 }
 .bp-ch01-date-meta {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: #9A9590;
+  color: #C4BEB8;
   text-transform: uppercase;
   margin-top: 8px;
 }
@@ -190,10 +190,10 @@ export const Ch01Manifesto: React.FC = () => {
         <div className="bp-ch01-divider" aria-hidden="true" />
 
         <div className="bp-ch01-signoff">
-          <p style={{ fontSize: 16, color: '#9A9590', lineHeight: 1.6 }}>
+          <p style={{ fontSize: 16, color: '#C4BEB8', lineHeight: 1.6 }}>
             We built this for the Sunday crews who shut down roads at sunrise. Now we hand them a floodlit stadium, a starting grid, and five red lights.
           </p>
-          <span className="mono" style={{ fontSize: 11, color: '#E8E4E2', marginTop: 6 }}>
+          <span className="mono" style={{ fontSize: 12, color: '#E8E4E2', marginTop: 6 }}>
             — JOY THAKUR · FOUNDER, THE BHAG CLUB
           </span>
         </div>

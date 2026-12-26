@@ -64,7 +64,7 @@ const COMPONENT_CSS = `
 .bhag-tactical-btn--sm {
   min-height: 40px;
   padding: 0 16px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .bhag-tactical-btn--md {
@@ -133,7 +133,7 @@ const COMPONENT_CSS = `
 .bhag-tactical-btn[aria-disabled='true'] {
   background: #050505;
   border-color: #2A2625;
-  color: #9A9590;
+  color: #C4BEB8;
   opacity: 0.55;
   cursor: not-allowed;
 }

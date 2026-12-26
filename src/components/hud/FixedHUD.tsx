@@ -30,23 +30,35 @@ const COMPONENT_CSS = `
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding:
-    calc(var(--hud-inset) + env(safe-area-inset-top))
-    calc(var(--hud-inset) + env(safe-area-inset-right))
-    calc(var(--hud-inset) + env(safe-area-inset-bottom))
-    calc(var(--hud-inset) + env(safe-area-inset-left));
 }
 
 .bhag-hud__row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   width: 100%;
+  background: rgba(5, 5, 5, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid #221e1d;
+  padding:
+    calc(12px + env(safe-area-inset-top))
+    calc(var(--hud-inset) + env(safe-area-inset-right))
+    12px
+    calc(var(--hud-inset) + env(safe-area-inset-left));
 }
 
 .bhag-hud__row--bottom {
-  align-items: flex-end;
+  align-items: center;
+  gap: 8px;
+  border-bottom: none;
+  border-top: 1px solid #221e1d;
+  padding:
+    6px
+    calc(var(--hud-inset) + env(safe-area-inset-right))
+    calc(8px + env(safe-area-inset-bottom))
+    calc(var(--hud-inset) + env(safe-area-inset-left));
 }
 
 .bhag-hud__tl {
@@ -90,12 +102,12 @@ const COMPONENT_CSS = `
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  color: #9A9590;
+  color: #C4BEB8;
   white-space: nowrap;
 }
 
 .bhag-hud__sep {
-  color: #3A3533;
+  color: #9A948E;
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1;
@@ -123,21 +135,21 @@ const COMPONENT_CSS = `
 
 .bhag-hud__venue-desktop {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 
 .bhag-hud__venue-mobile {
   display: none;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.2;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 
 .bhag-hud__brand,
@@ -148,26 +160,47 @@ const COMPONENT_CSS = `
 .bhag-hud__bl,
 .bhag-hud__br {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  color: #9A9590;
+  color: #C4BEB8;
   white-space: nowrap;
   background: rgba(5, 5, 5, 0.82);
   padding: 4px 8px;
 }
 
 @media (max-width: 767px) {
+  .bhag-hud__row {
+    align-items: flex-start;
+    padding:
+      calc(10px + env(safe-area-inset-top))
+      calc(12px + env(safe-area-inset-right))
+      10px
+      calc(12px + env(safe-area-inset-left));
+    gap: 8px;
+  }
+
+  .bhag-hud__row--bottom {
+    align-items: center;
+    gap: 6px;
+    padding:
+      6px
+      calc(10px + env(safe-area-inset-right))
+      calc(8px + env(safe-area-inset-bottom))
+      calc(10px + env(safe-area-inset-left));
+  }
+
   .bhag-hud__tl {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 2px;
   }
 
   .bhag-hud__brand {
     font-size: 12px;
+    padding: 2px 0;
   }
 
   .bhag-hud__sep {
@@ -175,8 +208,9 @@ const COMPONENT_CSS = `
   }
 
   .bhag-hud__chapter {
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 0;
   }
 
   .bhag-hud__tr {
@@ -195,18 +229,19 @@ const COMPONENT_CSS = `
   }
 
   .bhag-hud__venue-mobile {
-    display: inline;
+    display: none;
   }
 
   .bhag-hud__meta-chip time {
-    font-size: 10px !important;
-    letter-spacing: 0.1em !important;
+    font-size: 12px !important;
+    letter-spacing: 0.08em !important;
   }
 
   .bhag-hud__bl,
   .bhag-hud__br {
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 0;
   }
 }
 `;
@@ -287,11 +322,36 @@ export const FixedHUD: React.FC<FixedHUDProps> = ({
 
         <div className="bhag-hud__row bhag-hud__row--bottom">
           <span className="bhag-hud__bl">{CITY_NAME}</span>
+          <ProgressBar progress={clamped} />
           <span className="bhag-hud__br">{COORDINATES}</span>
         </div>
       </header>
 
-      <ProgressBar progress={clamped} />
+      {/* Subtle hairline bottom-edge scroll accent */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: '2px',
+          background: '#221e1d',
+          pointerEvents: 'none',
+          zIndex: 51,
+        }}
+      >
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            background: '#E4573D',
+            transformOrigin: 'left center',
+            transform: `scaleX(${clamped})`,
+            willChange: 'transform',
+          }}
+        />
+      </div>
     </>
   );
 };

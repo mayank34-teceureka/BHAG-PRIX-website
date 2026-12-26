@@ -80,7 +80,7 @@ const CH06_STYLES = `
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
@@ -163,9 +163,9 @@ const CH06_STYLES = `
   border-top: 1px solid #2A2625;
   background: #050505;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
-  color: #9A9590;
+  color: #C4BEB8;
   text-transform: uppercase;
 }
 @media (max-width: 1100px) {
@@ -210,14 +210,14 @@ export const Ch06OffTrack: React.FC = () => {
       <div className="chapter-inner">
         <div className="bp-ch06-head">
           <div>
-            <div className="mono" style={{ fontSize: 11, color: '#E4573D' }}>
+            <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
               06 / OFF TRACK
             </div>
             <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 4.2vw, 3.6rem)', color: '#E8E4E2', marginTop: 8 }}>
-              CULTURE <span style={{ color: '#E4573D' }}>AFTER DARK</span>
+              CULTURE AFTER DARK
             </h2>
           </div>
-          <span className="mono" style={{ fontSize: 11, color: '#9A9590' }}>
+          <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
             SCROLL FILM STRIP →
           </span>
         </div>
@@ -247,13 +247,13 @@ export const Ch06OffTrack: React.FC = () => {
               </button>
             </div>
             <div className="bp-ch06-caption">
-              <span className="mono" style={{ fontSize: 10, color: '#E4573D' }}>
+              <span className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                 LOOP 01 / LIVE ATMOSPHERE
               </span>
               <h3 className="display" style={{ fontSize: 18, color: '#E8E4E2' }}>
                 THE NIGHT LOOP
               </h3>
-              <span className="mono" style={{ fontSize: 10, color: '#9A9590' }}>
+              <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                 SOUNDTRACK · TRACKSIDE ENERGY
               </span>
             </div>
@@ -277,13 +277,13 @@ export const Ch06OffTrack: React.FC = () => {
               </button>
             </div>
             <div className="bp-ch06-caption">
-              <span className="mono" style={{ fontSize: 10, color: '#E4573D' }}>
+              <span className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                 FEATURE FILM / 1080P
               </span>
               <h3 className="display" style={{ fontSize: 18, color: '#E8E4E2' }}>
                 BHAG PRIX TEASER
               </h3>
-              <span className="mono" style={{ fontSize: 10, color: '#9A9590' }}>
+              <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                 CLICK TO STREAM · ON-DEMAND
               </span>
             </div>
@@ -296,13 +296,13 @@ export const Ch06OffTrack: React.FC = () => {
                 <img src={item.img} alt={item.title} loading="lazy" />
               </div>
               <div className="bp-ch06-caption">
-                <span className="mono" style={{ fontSize: 10, color: '#E4573D' }}>
+                <span className="mono" style={{ fontSize: 12, color: '#E4573D' }}>
                   {item.code}
                 </span>
                 <h3 className="display" style={{ fontSize: 18, color: '#E8E4E2' }}>
                   {item.title}
                 </h3>
-                <span className="mono" style={{ fontSize: 10, color: '#9A9590' }}>
+                <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                   {item.caption}
                 </span>
               </div>
@@ -314,10 +314,10 @@ export const Ch06OffTrack: React.FC = () => {
         {/* Curated BHAG PRIX Photo Gallery (slides in from alternating sides on scroll) */}
         <div style={{ marginTop: 48, borderTop: '1px solid #2A2625', paddingTop: 28 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-            <span className="mono" style={{ fontSize: 11, color: '#E4573D' }} data-reveal="left">
+            <span className="mono" style={{ fontSize: 12, color: '#E4573D' }} data-reveal="left">
               RACE ARCHIVE / PHOTO WALL
             </span>
-            <span className="mono" style={{ fontSize: 10, color: '#9A9590' }} data-reveal="right">
+            <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }} data-reveal="right">
               {GALLERY_PHOTOS.length} FRAMES · CORAL CROSSHATCH
             </span>
           </div>
@@ -352,7 +352,7 @@ export const Ch06OffTrack: React.FC = () => {
         >
           <div className="bp-ch06-modal-inner">
             <div className="bp-ch06-modal-bar">
-              <span className="mono" style={{ fontSize: 11, color: '#E8E4E2' }}>
+              <span className="mono" style={{ fontSize: 12, color: '#E8E4E2' }}>
                 BHAG PRIX / OFFICIAL TEASER FILM
               </span>
               <button

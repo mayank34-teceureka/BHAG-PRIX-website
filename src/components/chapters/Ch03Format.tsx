@@ -57,28 +57,28 @@ const CH03_STYLES = `
 }
 .bp-ch03-stat-code {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: #E4573D;
+  color: #C4BEB8;
 }
 .bp-ch03-stat-val {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.8vw, 2.4rem);
-  color: #E8E4E2;
+  color: #E4573D;
   margin: 8px 0 4px;
   font-variant-numeric: tabular-nums;
 }
 .bp-ch03-stat-label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: #E8E4E2;
 }
 .bp-ch03-stat-detail {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
-  color: #9A9590;
+  color: #C4BEB8;
   margin-top: 6px;
 }
 .bp-ch03-car-band {
@@ -180,14 +180,14 @@ export const Ch03Format: React.FC<Ch03FormatProps> = ({
       <div className="chapter-inner" style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
         <div className="bp-ch03-head">
           <div>
-            <div className="mono" style={{ fontSize: 11, color: '#E4573D' }}>
+            <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
               03 / ON TRACK — FORMAT
             </div>
             <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 4.4vw, 3.8rem)', color: '#E8E4E2', marginTop: 8 }}>
-              5K TO THE <span style={{ color: '#E4573D' }}>FINAL MILE</span>
+              5K TO THE FINAL MILE
             </h2>
           </div>
-          <span className="mono" style={{ fontSize: 11, color: '#9A9590' }}>
+          <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
             200 QUALIFY · 100 MEN · 100 WOMEN
           </span>
         </div>
@@ -240,7 +240,7 @@ export const Ch03Format: React.FC<Ch03FormatProps> = ({
                   <div className="coral-chip" style={{ color: '#E4573D' }}>
                     3D F1 SAFETY CAR · {carStatus.toUpperCase()}
                   </div>
-                  <span className="mono" style={{ fontSize: 10, color: '#9A9590' }}>
+                  <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                     SCROLL TO ORBIT
                   </span>
                 </div>
@@ -260,7 +260,7 @@ export const Ch03Format: React.FC<Ch03FormatProps> = ({
                     }}
                   />
                 )}
-                <div className="mono" style={{ fontSize: 10, color: '#9A9590', position: 'relative', zIndex: 2 }}>
+                <div className="mono" style={{ fontSize: 12, color: '#C4BEB8', position: 'relative', zIndex: 2 }}>
                   CHASSIS TELEMETRY · 1-MILE ROLLING START PACE CAR
                 </div>
               </>
@@ -269,15 +269,15 @@ export const Ch03Format: React.FC<Ch03FormatProps> = ({
 
           <div className="bp-ch03-car-info">
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div className="mono" style={{ fontSize: 10, color: '#E4573D' }}>
+              <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                 SAFETY-CAR ROLLING START
               </div>
-              <h3 className="display" style={{ fontSize: 'clamp(1.3rem, 2.4vw, 2rem)', color: '#E8E4E2' }}>
+              <h3 className="display" style={{ fontSize: 'clamp(1.3rem, 2.4vw, 2rem)', lineHeight: 1.18, color: '#E8E4E2' }}>
                 LIGHTS OUT.
                 <br />
                 NO MERCY.
               </h3>
-              <p style={{ fontSize: 15, color: '#9A9590', lineHeight: 1.55 }}>
+              <p style={{ fontSize: 16, color: '#C4BEB8', lineHeight: 1.6 }}>
                 When the 5K qualifier closes, the top 100 men and top 100 women line up behind the rolling pace car for a single floodlit mile.
               </p>
             </div>
@@ -293,11 +293,11 @@ export const Ch03Format: React.FC<Ch03FormatProps> = ({
                 }}
               >
                 <div>
-                  <div className="mono" style={{ fontSize: 9, color: '#9A9590' }}>FINAL DIST</div>
+                  <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>FINAL DIST</div>
                   <div className="mono" style={{ fontSize: 15, color: '#E8E4E2', marginTop: 2 }}>1,609 M</div>
                 </div>
                 <div>
-                  <div className="mono" style={{ fontSize: 9, color: '#9A9590' }}>GRID SPOTS</div>
+                  <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>GRID SPOTS</div>
                   <div className="mono" style={{ fontSize: 15, color: '#E4573D', marginTop: 2 }}>P1 – P100</div>
                 </div>
               </div>

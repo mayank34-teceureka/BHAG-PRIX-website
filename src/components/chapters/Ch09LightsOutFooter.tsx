@@ -115,7 +115,7 @@ const CH09_STYLES = `
 }
 .bp-ch09-col-title {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: #E4573D;
   margin-bottom: 14px;
@@ -125,9 +125,9 @@ const CH09_STYLES = `
   flex-direction: column;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 .bp-ch09-col-links a:hover {
   color: #E8E4E2;
@@ -141,9 +141,9 @@ const CH09_STYLES = `
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: #9A9590;
+  color: #C4BEB8;
 }
 @media (max-width: 767px) {
   .bp-ch09-gantry {
@@ -243,7 +243,7 @@ export const Ch09LightsOutFooter: React.FC<Ch09LightsOutFooterProps> = ({
       <style>{CH09_STYLES}</style>
 
       <div className="chapter-inner bp-ch09-stage">
-        <div className="mono" style={{ fontSize: 11, color: '#E4573D' }}>
+        <div className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
           09 / {isLightsOut ? 'LIGHTS OUT' : 'HOLD FOR START'}
         </div>
 
@@ -289,10 +289,10 @@ export const Ch09LightsOutFooter: React.FC<Ch09LightsOutFooterProps> = ({
           style={{
             fontSize: 'clamp(1.7rem, 4vw, 3.4rem)',
             color: '#E8E4E2',
-            lineHeight: 1.05,
+            lineHeight: 1.12,
           }}
         >
-          1 MILE. <span style={{ color: '#E4573D' }}>LIGHTS OUT.</span> GO.
+          1 MILE. LIGHTS OUT. GO.
         </h2>
 
         <div className="bp-ch09-ctas">
@@ -300,7 +300,7 @@ export const Ch09LightsOutFooter: React.FC<Ch09LightsOutFooterProps> = ({
             <span>CLAIM YOUR POSITION</span>
           </TacticalButton>
           <TacticalButton
-            variant="primary"
+            variant="ghost"
             size="lg"
             href={TICKETS_URL}
             target="_blank"
@@ -343,7 +343,7 @@ export const Ch09LightsOutFooter: React.FC<Ch09LightsOutFooterProps> = ({
             <div className="bp-ch09-col-links">
               <a href="mailto:hello@bhagprix.in">HELLO@BHAGPRIX.IN</a>
               <a href="mailto:partners@bhagprix.in">PARTNERS@BHAGPRIX.IN</a>
-              <span style={{ color: '#524d4a' }}>{VENUE_NAME}</span>
+              <span style={{ color: '#9E9892' }}>{VENUE_NAME}</span>
             </div>
           </div>
 

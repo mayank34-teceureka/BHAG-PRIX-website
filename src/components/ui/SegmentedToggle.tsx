@@ -46,7 +46,7 @@ const COMPONENT_CSS = `
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #9A9590;
+  color: #C4BEB8;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
@@ -83,7 +83,7 @@ const COMPONENT_CSS = `
 }
 
 .bhag-seg-toggle__count {
-  font-size: 11px;
+  font-size: 12px;
   opacity: 0.85;
 }
 `;
