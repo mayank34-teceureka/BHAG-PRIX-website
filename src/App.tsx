@@ -52,12 +52,26 @@ class CanvasErrorBoundary extends React.Component<
   }
 }
 
+function normalizeClubName(club: string): string {
+  const up = club.toUpperCase();
+  if (up === 'THE BHAG CLUB') return 'THE KINETIC CLUB';
+  if (up === 'BHAGLORE') return 'KINETIC BLR';
+  return club;
+}
+
 function loadSavedClaims(): Record<GenderGrid, Record<number, GridClaim>> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return INITIAL_CLAIMS;
     const parsed = JSON.parse(raw) as Record<GenderGrid, Record<number, GridClaim>>;
-    if (parsed && parsed.men && parsed.women) return parsed;
+    if (parsed && parsed.men && parsed.women) {
+      (['men', 'women'] as GenderGrid[]).forEach((g) => {
+        Object.values(parsed[g]).forEach((c) => {
+          if (c && typeof c.club === 'string') c.club = normalizeClubName(c.club);
+        });
+      });
+      return parsed;
+    }
   } catch {
     // ignore storage errors
   }
@@ -318,7 +332,7 @@ export default function App() {
           hasWebGL={webglActive}
           onEnterGrid={() => scrollToId('grid')}
         />
-        <MarqueeStrip text="BHAG PRIX · 21.02.2027 · JLN STADIUM · NEW DELHI" accent />
+        <MarqueeStrip text="KINETIC PRIX · 21.02.2027 · JLN STADIUM · NEW DELHI" accent />
         <Ch01Manifesto />
         <Ch02Arena hasWebGL={webglActive} />
         <MarqueeStrip text="5K QUALIFIER · TOP 100 MEN · TOP 100 WOMEN · 1 MILE FINAL · SAFETY CAR START" reverse />

@@ -307,7 +307,7 @@ export const Helmet3DViewer: React.FC<Helmet3DViewerProps> = ({
       {status === 'fallback' ? (
         <img
           src={fallbackSrc}
-          alt="BHAG PRIX coral crosshatch racing helmet edition"
+          alt="KINETIC PRIX coral crosshatch racing helmet edition"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       ) : (

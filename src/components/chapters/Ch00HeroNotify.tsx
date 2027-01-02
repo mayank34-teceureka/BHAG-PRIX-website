@@ -61,14 +61,14 @@ const CH00_STYLES = `
 }
 .bp-ch00-title {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 12vw, 12.5rem);
-  line-height: 0.88;
+  font-size: clamp(2.6rem, 9.6vw, 10.2rem);
+  line-height: 0.9;
   letter-spacing: 0.02em;
   color: #E8E4E2;
   text-transform: uppercase;
   font-weight: 400;
   margin: 0;
-  word-break: break-word;
+  white-space: nowrap;
 }
 .bp-ch00-bottom-row {
   display: flex;
@@ -124,8 +124,9 @@ const CH00_STYLES = `
     gap: 8px;
   }
   .bp-ch00-title {
-    font-size: min(17.5vw, 4.6rem);
-    line-height: 0.95;
+    font-size: clamp(2.1rem, 11.4vw, 3.4rem);
+    line-height: 0.98;
+    white-space: nowrap;
   }
   .bp-ch00-actions {
     display: none;
@@ -163,7 +164,7 @@ export const Ch00HeroNotify: React.FC<Ch00HeroNotifyProps> = ({
   const showVideo = ambientVideoOn;
 
   return (
-    <section id="hero" className="chapter bp-ch00" aria-label="Hero — BHAG PRIX Night Race">
+    <section id="hero" className="chapter bp-ch00" aria-label="Hero — KINETIC PRIX Night Race">
       <style>{CH00_STYLES}</style>
 
       {/* Ambient video or flat poster fallback when WebGL is disabled */}
@@ -221,7 +222,7 @@ export const Ch00HeroNotify: React.FC<Ch00HeroNotifyProps> = ({
 
         <h1 className="bp-ch00-title">
           <span data-hero-line="bhag" style={{ display: 'inline-block', willChange: 'transform, opacity' }}>
-            BHAG
+            KINETIC
           </span>
           <br />
           <span data-hero-line="prix" style={{ display: 'inline-block', color: '#E8E4E2', willChange: 'transform, opacity' }}>

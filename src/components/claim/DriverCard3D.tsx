@@ -508,7 +508,7 @@ export const DriverCard3D: React.FC<DriverCard3DProps> = ({
             )}
             <div>
               <div className="bp-card3d-top">
-                <span className="bp-card3d-brand">BHAG PRIX</span>
+                <span className="bp-card3d-brand">KINETIC PRIX</span>
                 <span className="bp-card3d-tag">{locked ? 'LOCKED' : 'PREVIEW'}</span>
               </div>
               <div className="bp-card3d-hero-row">

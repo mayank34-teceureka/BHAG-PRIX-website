@@ -97,7 +97,7 @@ const INTRO_STYLES = `
   align-items: baseline;
   gap: 0.28em;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 7.2vw, 5.4rem);
+  font-size: clamp(1.7rem, 6.4vw, 5rem);
   line-height: 0.95;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -330,7 +330,7 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
   if (finished) return null;
 
   return (
-    <div ref={rootRef} className="bp-intro" role="dialog" aria-label="BHAG PRIX intro loading sequence">
+    <div ref={rootRef} className="bp-intro" role="dialog" aria-label="KINETIC PRIX intro loading sequence">
       <style>{INTRO_STYLES}</style>
 
       {/* Split obsidian shutters */}
@@ -348,14 +348,14 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
           <img
             ref={logoRef}
             src="/assets/brand/logo-pixel.png"
-            alt="BHAG PRIX pixel logo"
+            alt="KINETIC PRIX pixel logo"
             className="bp-intro__logo"
           />
         </div>
 
         <div className="bp-intro__title-row">
           <span ref={bhagRef} className="bp-intro__word bp-intro__word--white">
-            BHAG
+            KINETIC
           </span>
           <span ref={prixRef} className="bp-intro__word bp-intro__word--coral">
             PRIX

@@ -148,8 +148,8 @@ export const Ch08Partners: React.FC = () => {
           <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
             BRING YOUR BRAND OR RUN CREW TO JLN STADIUM
           </span>
-          <a href="mailto:partners@bhagprix.in" className="bp-ch08-mail">
-            <span>PARTNERS@BHAGPRIX.IN</span>
+          <a href="mailto:partners@kineticprix.in" className="bp-ch08-mail">
+            <span>PARTNERS@KINETICPRIX.IN</span>
             <ArrowUpRight size={14} strokeWidth={1.5} />
           </a>
         </div>

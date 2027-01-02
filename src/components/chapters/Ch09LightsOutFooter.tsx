@@ -275,7 +275,7 @@ export const Ch09LightsOutFooter: React.FC<Ch09LightsOutFooterProps> = ({
             ))}
           <img
             src="/assets/brand/logo-pixel.png"
-            alt="BHAG PRIX"
+            alt="KINETIC PRIX"
             className="bp-ch09-logo"
             style={{
               opacity: isLightsOut ? 1 : 0.2,
@@ -341,8 +341,8 @@ export const Ch09LightsOutFooter: React.FC<Ch09LightsOutFooterProps> = ({
           <div>
             <div className="bp-ch09-col-title">CONTACT</div>
             <div className="bp-ch09-col-links">
-              <a href="mailto:hello@bhagprix.in">HELLO@BHAGPRIX.IN</a>
-              <a href="mailto:partners@bhagprix.in">PARTNERS@BHAGPRIX.IN</a>
+              <a href="mailto:hello@kineticprix.in">HELLO@KINETICPRIX.IN</a>
+              <a href="mailto:partners@kineticprix.in">PARTNERS@KINETICPRIX.IN</a>
               <span style={{ color: '#9E9892' }}>{VENUE_NAME}</span>
             </div>
           </div>
@@ -358,7 +358,7 @@ export const Ch09LightsOutFooter: React.FC<Ch09LightsOutFooterProps> = ({
         </div>
 
         <div className="bp-ch09-legal-bar">
-          <span>BHAG PRIX / {RACE_DATE_SHORT} / JLN Stadium, New Delhi</span>
+          <span>KINETIC PRIX / {RACE_DATE_SHORT} / JLN Stadium, New Delhi</span>
           <span>NIGHT RACE · 100 MEN · 100 WOMEN</span>
         </div>
       </footer>

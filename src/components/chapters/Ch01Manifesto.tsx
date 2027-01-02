@@ -194,7 +194,7 @@ export const Ch01Manifesto: React.FC = () => {
             We built this for the Sunday crews who shut down roads at sunrise. Now we hand them a floodlit stadium, a starting grid, and five red lights.
           </p>
           <span className="mono" style={{ fontSize: 12, color: '#E8E4E2', marginTop: 6 }}>
-            — JOY THAKUR · FOUNDER, THE BHAG CLUB
+            — JOY THAKUR · FOUNDER, THE KINETIC CLUB
           </span>
         </div>
 

@@ -252,7 +252,7 @@ export async function generateDriverCardDataUrl(data: DriverCardExportData): Pro
   ctx.fillStyle = COLORS.white;
   ctx.font = '400 28px "Michroma", "Space Grotesk", sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('BHAG PRIX', innerX, 120);
+  ctx.fillText('KINETIC PRIX', innerX, 120);
 
   // Slash + Driver Card
   ctx.fillStyle = COLORS.coral;
@@ -481,7 +481,7 @@ export async function generateDriverCardDataUrl(data: DriverCardExportData): Pro
   ctx.fillStyle = COLORS.coral;
   ctx.font = '500 16px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('BHAGPRIX · NIGHT RACE', WIDTH / 2, 1834);
+  ctx.fillText('KINETICPRIX · NIGHT RACE', WIDTH / 2, 1834);
 
   return canvas.toDataURL('image/png', 1.0);
 }
@@ -489,7 +489,7 @@ export async function generateDriverCardDataUrl(data: DriverCardExportData): Pro
 export async function downloadDriverCardPng(data: DriverCardExportData): Promise<void> {
   const dataUrl = await generateDriverCardDataUrl(data);
   const posLabel = formatPos(data.position);
-  const filename = `bhag-prix-${data.gender}-${posLabel}.png`;
+  const filename = `kinetic-prix-${data.gender}-${posLabel}.png`;
 
   try {
     const res = await fetch(dataUrl);

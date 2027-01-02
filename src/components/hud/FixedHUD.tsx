@@ -15,7 +15,7 @@ export interface FixedHUDProps {
   progress: number;
   /** Optional explicit chapter label (e.g. "00 / HERO") */
   chapterLabel?: string;
-  /** Optional handler when clicking the BHAG PRIX wordmark */
+  /** Optional handler when clicking the KINETIC PRIX wordmark */
   onHomeClick?: () => void;
 }
 
@@ -288,10 +288,10 @@ export const FixedHUD: React.FC<FixedHUDProps> = ({
             <button
               type="button"
               className="bhag-hud__brand"
-              aria-label="BHAG PRIX — scroll to top"
+              aria-label="KINETIC PRIX — scroll to top"
               onClick={handleHome}
             >
-              BHAG PRIX
+              KINETIC PRIX
             </button>
             <span className="bhag-hud__sep" aria-hidden="true">
               /

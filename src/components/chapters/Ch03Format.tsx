@@ -231,7 +231,7 @@ export const Ch03Format: React.FC<Ch03FormatProps> = ({
             {showFallbackImg ? (
               <img
                 src="/assets/images/safety-car-fallback.jpg"
-                alt="BHAG PRIX crosshatch F1 safety car"
+                alt="KINETIC PRIX crosshatch safety car"
                 loading="lazy"
               />
             ) : (
@@ -247,7 +247,7 @@ export const Ch03Format: React.FC<Ch03FormatProps> = ({
                 {carStatus !== 'ready' && (
                   <img
                     src="/assets/images/safety-car-fallback.jpg"
-                    alt="BHAG PRIX crosshatch F1 safety car loading"
+                    alt="KINETIC PRIX crosshatch safety car loading"
                     style={{
                       position: 'absolute',
                       inset: 0,

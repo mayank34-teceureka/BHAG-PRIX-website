@@ -11,8 +11,8 @@ const GALLERY_PHOTOS = [
   { src: '/assets/images/reel-flag.jpg', label: 'CHECKERED · FINAL LAP', tag: 'RACE FLAG' },
   { src: '/assets/images/runner-01.png', label: 'DAWN SESSION · NEHRU PARK', tag: 'SILHOUETTE' },
   { src: '/assets/images/runner-02.jpg', label: 'LASER FINISH · SPRINT', tag: 'FINAL MILE' },
-  { src: '/assets/images/offtrack-01.png', label: 'HYROX PRO · BHAG CLUB', tag: 'ATHLETES' },
-  { src: '/assets/images/jln-key-visual.png', label: 'BHAG PRIX · SPRING 2027', tag: 'KEY VISUAL' },
+  { src: '/assets/images/offtrack-01.png', label: 'HYROX PRO · KINETIC CLUB', tag: 'ATHLETES' },
+  { src: '/assets/images/jln-key-visual.png', label: 'KINETIC PRIX · SPRING 2027', tag: 'KEY VISUAL' },
 ];
 
 const CH06_STYLES = `
@@ -264,7 +264,7 @@ export const Ch06OffTrack: React.FC = () => {
             <div className="bp-ch06-media-box">
               <img
                 src="/assets/images/afterparty-dj.jpg"
-                alt="BHAG PRIX event film preview"
+                alt="KINETIC PRIX event film preview"
                 loading="lazy"
               />
               <button
@@ -281,7 +281,7 @@ export const Ch06OffTrack: React.FC = () => {
                 FEATURE FILM / 1080P
               </span>
               <h3 className="display" style={{ fontSize: 18, color: '#E8E4E2' }}>
-                BHAG PRIX TEASER
+                KINETIC PRIX TEASER
               </h3>
               <span className="mono" style={{ fontSize: 12, color: '#C4BEB8' }}>
                 CLICK TO STREAM · ON-DEMAND
@@ -345,7 +345,7 @@ export const Ch06OffTrack: React.FC = () => {
           className="bp-ch06-modal"
           role="dialog"
           aria-modal="true"
-          aria-label="BHAG PRIX Hero Event Film"
+          aria-label="KINETIC PRIX Hero Event Film"
           onClick={(e) => {
             if (e.target === e.currentTarget) setModalOpen(false);
           }}
@@ -353,7 +353,7 @@ export const Ch06OffTrack: React.FC = () => {
           <div className="bp-ch06-modal-inner">
             <div className="bp-ch06-modal-bar">
               <span className="mono" style={{ fontSize: 12, color: '#E8E4E2' }}>
-                BHAG PRIX / OFFICIAL TEASER FILM
+                KINETIC PRIX / OFFICIAL TEASER FILM
               </span>
               <button
                 type="button"

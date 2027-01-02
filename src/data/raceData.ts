@@ -42,7 +42,7 @@ export const KIT_TIERS = [
     name: 'STANDS PASS',
     price: '₹1,499',
     tag: '5,000 IN THE STANDS',
-    perks: ['Stadium bowl access', 'Trackside DJ & live artist set', 'Food & beer garden zone', 'BHAG PRIX event wristband'],
+    perks: ['Stadium bowl access', 'Trackside DJ & live artist set', 'Food & beer garden zone', 'KINETIC PRIX event wristband'],
     cta: 'NOTIFY FOR STANDS',
     recommended: false,
   },
@@ -62,7 +62,7 @@ export const KIT_TIERS = [
     name: 'PADDOCK + KIT',
     price: '₹10,000',
     tag: 'LIMITED DROP · FULL ACCESS',
-    perks: ['Priority qualifier wave', 'BHAG PRIX Race Tee + Bib + Sticker Pack', 'Paddock Club lounge & viewing deck', 'Fast-track afterparty entry'],
+    perks: ['Priority qualifier wave', 'KINETIC PRIX Race Tee + Bib + Sticker Pack', 'Paddock Club lounge & viewing deck', 'Fast-track afterparty entry'],
     cta: 'RESERVE PADDOCK',
     recommended: false,
   },
@@ -100,9 +100,9 @@ export const OFFTRACK_ITEMS = [
 ];
 
 export const PARTNER_CLUBS = [
-  'THE BHAG CLUB',
+  'THE KINETIC CLUB',
   'MUMBAI MILES MOSHPIT',
-  'BHAGLORE',
+  'KINETIC BLR',
   'DELHI PACE DEPT',
 ];
 

@@ -119,11 +119,11 @@ export const Ch07KitTickets: React.FC<Ch07KitTicketsProps> = ({ onClaimEntry }) 
         {/* Editorial Kit Showcase */}
         <div className="bp-ch07-media">
           <div className="bp-ch07-photo">
-            <img src="/assets/images/kit-01.webp" alt="BHAG PRIX race kit apparel" loading="lazy" />
+            <img src="/assets/images/kit-01.webp" alt="KINETIC PRIX race kit apparel" loading="lazy" />
             <span className="bp-ch07-photo-tag">KIT 01 / RACE TEE + BIB</span>
           </div>
           <div className="bp-ch07-photo">
-            <img src="/assets/images/kit-02.webp" alt="BHAG PRIX paddock club pack" loading="lazy" />
+            <img src="/assets/images/kit-02.webp" alt="KINETIC PRIX paddock club pack" loading="lazy" />
             <span className="bp-ch07-photo-tag">KIT 02 / PADDOCK EDITION</span>
           </div>
         </div>

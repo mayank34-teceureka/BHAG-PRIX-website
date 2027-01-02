@@ -91,7 +91,7 @@ export const SoundToggle: React.FC<SoundToggleProps> = ({ className = '', style 
     <button
       type="button"
       aria-pressed={enabled}
-      aria-label={enabled ? 'Mute music and sound effects' : 'Play BHAG PRIX music and sound effects'}
+      aria-label={enabled ? 'Mute music and sound effects' : 'Play KINETIC PRIX music and sound effects'}
       className={`coral-chip bhag-sound-toggle ${className}`.trim()}
       style={style}
       onClick={handleToggle}
